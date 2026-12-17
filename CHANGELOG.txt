@@ -1,0 +1,41 @@
+Little Kingdom Chess - version history
+======================================
+The game you play is always Desktop\Little-Kingdom-Chess.html (the newest version).
+Every older version is kept in this folder, named by its version number.
+The version number also shows at the bottom of the Grown-ups screen.
+
+v1.4  (Nov 1, 2026)  <- current, on the Desktop
+  - iPhone and iPad fixes: the recorded voices now keep playing line after line
+    on Safari (it only lets sound start from a tap, so the game "unlocks" one
+    audio player on the first tap and reuses it for every line).
+  - Sound effects play even when the iPhone's ring switch is on silent.
+  - Progress is saved whenever the game is switched away from or closed.
+  - Can be added to the iPhone Home Screen with its own icon and name.
+  - No double-tap zooming or long-press pop-ups when tapping the board.
+
+v1.3  (Oct 31, 2026)
+  - Author credit to Vidya Sagar Ronanki and a CC BY-NC 4.0 (non-commercial)
+    license: in a notice at the top of the file, on the welcome screen, and in an
+    "About and license" panel on the Grown-ups screen.
+  - Credits for the fonts (SIL Open Font License) and the voice model (MIT).
+
+v1.2  (Oct 24, 2026)
+  - Opening story made more exciting: the view swoops down from the sky, the
+    kingdom pops up like a pop-up book with a "The Little Kingdom" banner, birds
+    and butterflies, hearts at the friends' homes, a shooting star at night, a
+    flash and shake when Mo sneezes, and a golden light when the helper arrives.
+  - Lesson stories: when a friend explains a move, a small board appears next to
+    them and gently acts out that move on a loop (32 story lines).
+  - Version number added (shown on the Grown-ups screen).
+
+v1.1  (Oct 24, 2026)
+  - New 17-line animated opening story: the happy kingdom, each friend at home,
+    Mo's spell and sneeze, the stars blowing away, and the helper arriving.
+  - 12 new voice lines recorded on this PC.
+
+v1.0  (Oct 23, 2026)
+  - Version before the new opening story (short 6-line prologue, goodnight
+    routine, warm-ups, recorded voices).
+
+v0.9
+  - Version from before the goodnight / daily-adventure routine was added.
