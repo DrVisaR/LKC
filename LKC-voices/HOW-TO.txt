@@ -1,0 +1,31 @@
+Recording the 78 new voice lines for Little Kingdom Chess v1.5
+==============================================================
+
+You need on your PC:
+- Your voice folder, the one with run-me.bat, gen.py, embed.py, lines.json and the refs folder.
+- The v1.5 game file.
+
+Steps:
+1. In the folder ABOVE the voice folder, rename the old game to Little-Kingdom-Chess-v1.4.html
+   (just to keep it). Put the v1.5 game there, named exactly Little-Kingdom-Chess.html.
+2. Copy these three files into the voice folder, next to run-me.bat:
+     add-v1.5-lines.py
+     v1.5-lines.json
+     record-v1.5-voices.bat
+3. Double-click record-v1.5-voices.bat and leave the window open until it says Finished.
+
+What it does:
+- Checks the game above is v1.5 and that refs has N.wav, kofi.wav, mo.wav and quinn.wav.
+  If anything is wrong it stops before recording and says what to fix.
+- Saves copies of your old files: lines-before-v1.5.json and new-lines-before-v1.5.txt.
+- Adds the 78 lines to lines.json. Each new line gets the voice settings that speaker
+  already uses most in your lines.json, so Kofi, Mo, Quinn and the storyteller sound the same as before.
+- Writes new-lines.txt with only the 78 new ids.
+- Runs your usual setup.ps1: it records only lines that have no recording yet,
+  checks every clip with the speech checker, then embed.py adds the new voices to the game.
+  embed.py saves a copy of the game first in Little-Kingdom-Chess-old-versions.
+
+Afterwards:
+- Open the game and play a Mo's Chess School stop to hear the new voices.
+- If a line sounds wrong, tell Claude which one. A re-recorded line does not replace one
+  already in the game (embed.py skips lines that are already there), so it needs a small fix.

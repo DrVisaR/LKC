@@ -1,0 +1,626 @@
+[
+ {
+  "id": "8f66a0098369",
+  "speaker": "N",
+  "text": "A letter came from Mo's tower. Mo wanted to learn real chess, so King Kofi taught everyone to ask: is it safe?",
+  "say": "A letter came from Mo's tower. Mo wanted to learn real chess, so King Kofi taught everyone to ask: is it safe?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "e0a92c1731d0",
+  "speaker": "N",
+  "text": "Mo set up his purple king, and you learned that looking right at a king is called check.",
+  "say": "Mo set up his purple king, and you learned that looking right at a king is called check.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "68c5f14e43c5",
+  "speaker": "N",
+  "text": "Mo gave King Kofi a check, and you kept the King safe: step away, tag, or block.",
+  "say": "Mo gave King Kofi a check, and you kept the King safe: step away, tag, or block.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "e6dc5495cfe2",
+  "speaker": "N",
+  "text": "You showed Mo checkmate, and he hung a thank-you star over his tower.",
+  "say": "You showed Mo checkmate, and he hung a thank-you star over his tower.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "d005797ea615",
+  "speaker": "N",
+  "text": "At the door of Mo's tower, an old friend was waiting.",
+  "say": "At the door of Mo's tower, an old friend was waiting.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "40efef09b72f",
+  "speaker": "N",
+  "text": "On the stairs of Mo's chess school, someone called hello.",
+  "say": "On the stairs of Mo's chess school, someone called hello.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "4fb435b2f28a",
+  "speaker": "N",
+  "text": "Before Mo's turn, an old friend popped in to visit.",
+  "say": "Before Mo's turn, an old friend popped in to visit.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "0fdc649a6b9c",
+  "speaker": "N",
+  "text": "On the last day of school, a friend came to watch.",
+  "say": "On the last day of school, a friend came to watch.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "5ee5941570d0",
+  "speaker": "N",
+  "text": "Tomorrow, a little letter will float down from Mo's tower.",
+  "say": "Tomorrow, a little letter will float down from Mo's tower.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "c391fd3e76a7",
+  "speaker": "N",
+  "text": "Tomorrow, Mo wants to show you his purple king.",
+  "say": "Tomorrow, Mo wants to show you his purple king.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "5b9edbde3edb",
+  "speaker": "N",
+  "text": "Tomorrow, Mo will try to give King Kofi a check.",
+  "say": "Tomorrow, Mo will try to give King Kofi a check.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "5e3f5800b84e",
+  "speaker": "N",
+  "text": "Tomorrow, Mo has one last question for his chess school.",
+  "say": "Tomorrow, Mo has one last question for his chess school.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "c52af5fc00e9",
+  "speaker": "N",
+  "text": "Before you move a toy across the floor, ask out loud: is it safe? Just like Mo.",
+  "say": "Before you move a toy across the floor, ask out loud: is it safe? Just like Mo.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "ef0f94dc8bff",
+  "speaker": "N",
+  "text": "Tell a grown-up the three ways to get out of check: step away, tag, or block.",
+  "say": "Tell a grown-up the three ways to get out of check: step away, tag, or block.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "66916080a2e1",
+  "speaker": "N",
+  "text": "One morning, a little letter came floating down from Mo's tower. It was tied with a purple ribbon.",
+  "say": "One morning, a little letter came floating down from Mo's tower. It was tied with a purple ribbon.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "5fee7c90476f",
+  "speaker": "mo",
+  "text": "Dear friends, I want to learn to play real chess, just like you. Will you teach me? Love, Mo.",
+  "say": "Dear friends, I want to learn to play real chess, just like you. Will you teach me? Love, Mo.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "2f446c0cad31",
+  "speaker": "kofi",
+  "text": "Ho ho! Of course we will! Let's turn Mo's tower into a chess school.",
+  "say": "Ho ho! Of course we will! Let's turn Mo's tower into a chess school.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "93c2767b3ccd",
+  "speaker": "kofi",
+  "text": "Lesson one. Before you move, always ask: is it safe?",
+  "say": "Lesson one. Before you move, always ask: is it safe?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "c602d46092cb",
+  "speaker": "kofi",
+  "text": "If a purple piece could catch you on a square, don't stop there. Find a safe square instead.",
+  "say": "If a purple piece could catch you on a square, don't stop there. Find a safe square instead.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "1d400c24243d",
+  "speaker": "mo",
+  "text": "Is it safe? Is it safe? I'll ask that every time!",
+  "say": "Is it safe? Is it safe? I'll ask that every time!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "d933cb991eb5",
+  "speaker": "N",
+  "text": "Mo wrote it down in his little notebook, and drew a star next to it.",
+  "say": "Mo wrote it down in his little notebook, and drew a star next to it.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "6b6c7a3e0abe",
+  "speaker": "N",
+  "text": "The next day, Mo set up a purple king in the middle of his school.",
+  "say": "The next day, Mo set up a purple king in the middle of his school.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "f11f00537895",
+  "speaker": "mo",
+  "text": "This is my king. What happens if one of your pieces looks right at him?",
+  "say": "This is my king. What happens if one of your pieces looks right at him?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "68302c2711c9",
+  "speaker": "kofi",
+  "text": "That is called check! It means: watch out, your king could be caught.",
+  "say": "That is called check! It means: watch out, your king could be caught.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "8a0aa24e5568",
+  "speaker": "kofi",
+  "text": "But we never tag a king. Kings are too important. We just say check!",
+  "say": "But we never tag a king. Kings are too important. We just say check!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "a74e1bb6e86e",
+  "speaker": "mo",
+  "text": "Check! Check! I love saying check!",
+  "say": "Check! Check! I love saying check!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "a60e4afb330e",
+  "speaker": "N",
+  "text": "Mo giggled so much that his hat slipped down over his eyes.",
+  "say": "Mo giggled so much that his hat slipped down over his eyes.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "d18facb748bb",
+  "speaker": "N",
+  "text": "Now it was Mo's turn to try. He pointed his purple rook at King Kofi.",
+  "say": "Now it was Mo's turn to try. He pointed his purple rook at King Kofi.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "8f47b7d8fcb4",
+  "speaker": "mo",
+  "text": "Check! Did I do it right?",
+  "say": "Check! Did I do it right?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "e69d75edbbe1",
+  "speaker": "kofi",
+  "text": "Ho ho! You did! Now I must get safe, right away. There are three ways.",
+  "say": "Ho ho! You did! Now I must get safe, right away. There are three ways.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "5768f71e5083",
+  "speaker": "kofi",
+  "text": "One. I can step out of the way.",
+  "say": "One. I can step out of the way.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "6a492853776e",
+  "speaker": "kofi",
+  "text": "Two. A friend can tag the attacker.",
+  "say": "Two. A friend can tag the attacker.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "9571fc6a086d",
+  "speaker": "kofi",
+  "text": "Three. A friend can stand in the way, and block the line.",
+  "say": "Three. A friend can stand in the way, and block the line.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "4f5b55a5c537",
+  "speaker": "kofi",
+  "text": "Safe again! Thank you, helper.",
+  "say": "Safe again! Thank you, helper.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "885c4baa24a9",
+  "speaker": "N",
+  "text": "Mo clapped his hands. Step away, tag, or block, he said. I'll remember.",
+  "say": "Mo clapped his hands. Step away, tag, or block, he said. I'll remember.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "0bcaec21fa70",
+  "speaker": "N",
+  "text": "On the last day of school, Mo had one more question.",
+  "say": "On the last day of school, Mo had one more question.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "ec7819483903",
+  "speaker": "mo",
+  "text": "What if the king is in check, and there is no way out at all?",
+  "say": "What if the king is in check, and there is no way out at all?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "148fcf572cb1",
+  "speaker": "kofi",
+  "text": "That is called checkmate. No stepping away, no tagging, and no blocking.",
+  "say": "That is called checkmate. No stepping away, no tagging, and no blocking.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "f772f7231776",
+  "speaker": "quinn",
+  "text": "And checkmate wins the whole game. Let's practice it together!",
+  "say": "And checkmate wins the whole game. Let's practice it together!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "51b7b48d7266",
+  "speaker": "mo",
+  "text": "Checkmate! I did it! Thank you for teaching me, everyone.",
+  "say": "Checkmate! I did it! Thank you for teaching me, everyone.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "62f1ae353402",
+  "speaker": "kofi",
+  "text": "Ho ho! You're a real chess player now, Mo.",
+  "say": "Ho ho! You're a real chess player now, Mo.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "c2ff786eeebf",
+  "speaker": "N",
+  "text": "That night, Mo hung a shiny thank-you star over his tower, so the whole kingdom could see it.",
+  "say": "That night, Mo hung a shiny thank-you star over his tower, so the whole kingdom could see it.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "d283225f08aa",
+  "speaker": "N",
+  "text": "And everyone in the Little Kingdom slept soundly, dreaming happy chess dreams.",
+  "say": "And everyone in the Little Kingdom slept soundly, dreaming happy chess dreams.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "011f313b2459",
+  "speaker": "kofi",
+  "text": "Red squares are watched. Find a safe path to the star.",
+  "say": "Red squares are watched. Find a safe path to the star.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "55040141901d",
+  "speaker": "kofi",
+  "text": "Oh no! One of your pieces is in danger. Move it to a safe square.",
+  "say": "Oh no! One of your pieces is in danger. Move it to a safe square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "1932cd1e615b",
+  "speaker": "kofi",
+  "text": "No red squares this time. Look at the purple rook's lines before you move.",
+  "say": "No red squares this time. Look at the purple rook's lines before you move.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "af6e53b72520",
+  "speaker": "N",
+  "text": "Before you move, always ask: is it safe? Don't stop on a square that a purple piece is watching.",
+  "say": "Before you move, always ask: is it safe? Don't stop on a square that a purple piece is watching.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "be11f8c4623d",
+  "speaker": "kofi",
+  "text": "Move the rook so it looks right at Mo's king.",
+  "say": "Move the rook so it looks right at Mo's king.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "32341c6aea23",
+  "speaker": "kofi",
+  "text": "Now the bishop. Find a slanty line to the king.",
+  "say": "Now the bishop. Find a slanty line to the king.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "9a7a14ebc343",
+  "speaker": "kofi",
+  "text": "Can a knight give check? Remember the L!",
+  "say": "Can a knight give check? Remember the L!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "abfa81d265ff",
+  "speaker": "N",
+  "text": "Check means your piece is looking right at the other king. We never tag a king. We just say check!",
+  "say": "Check means your piece is looking right at the other king. We never tag a king. We just say check!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "db619aa49c9c",
+  "speaker": "kofi",
+  "text": "Check! Step the king out of the rook's line.",
+  "say": "Check! Step the king out of the rook's line.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "2ed026cf9640",
+  "speaker": "kofi",
+  "text": "The king can't step away this time. Can a friend tag the rook?",
+  "say": "The king can't step away this time. Can a friend tag the rook?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "5c02eeb8c0b0",
+  "speaker": "kofi",
+  "text": "Nobody can tag the rook now. Can a friend block the line?",
+  "say": "Nobody can tag the rook now. Can a friend block the line?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "99b7dd8de604",
+  "speaker": "kofi",
+  "text": "Check from the bishop! You choose how to get safe.",
+  "say": "Check from the bishop! You choose how to get safe.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "993d8baf0b3f",
+  "speaker": "N",
+  "text": "To get out of check, the king can step away, a friend can tag the attacker, or a friend can block the line.",
+  "say": "To get out of check, the king can step away, a friend can tag the attacker, or a friend can block the line.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "7e04da8993bd",
+  "speaker": "kofi",
+  "text": "Mo's king is stuck behind his pawns. Can the rook give checkmate?",
+  "say": "Mo's king is stuck behind his pawns. Can the rook give checkmate?",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "634579f43ef1",
+  "speaker": "kofi",
+  "text": "The queen and the king work together. Find checkmate!",
+  "say": "The queen and the king work together. Find checkmate!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "1cba48358010",
+  "speaker": "kofi",
+  "text": "Last one! The rook and the king together. No dots now.",
+  "say": "Last one! The rook and the king together. No dots now.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "74d996ab5bee",
+  "speaker": "N",
+  "text": "Checkmate is check, and the king has no way out. That wins the game!",
+  "say": "Checkmate is check, and the king has no way out. That wins the game!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "fbb4f7ffa4b9",
+  "speaker": "kofi",
+  "text": "The rook can't go there. Look for the dots!",
+  "say": "The rook can't go there. Look for the dots!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "04da782782a0",
+  "speaker": "kofi",
+  "text": "The bishop can't go there. Look for the dots!",
+  "say": "The bishop can't go there. Look for the dots!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "98f93765a9f3",
+  "speaker": "kofi",
+  "text": "The knight can't go there. Look for the dots!",
+  "say": "The knight can't go there. Look for the dots!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "fb18c7d2375c",
+  "speaker": "kofi",
+  "text": "The queen can't go there. Look for the dots!",
+  "say": "The queen can't go there. Look for the dots!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "92e6ef47ca6f",
+  "speaker": "kofi",
+  "text": "Try moving the rook to the glowing square.",
+  "say": "Try moving the rook to the glowing square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "244b6145cd80",
+  "speaker": "kofi",
+  "text": "Try moving the bishop to the glowing square.",
+  "say": "Try moving the bishop to the glowing square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "a4acd0a6b332",
+  "speaker": "kofi",
+  "text": "Try moving the knight to the glowing square.",
+  "say": "Try moving the knight to the glowing square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "3cb91ad3e018",
+  "speaker": "kofi",
+  "text": "Try moving the queen to the glowing square.",
+  "say": "Try moving the queen to the glowing square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "9721928591aa",
+  "speaker": "kofi",
+  "text": "Uh oh! A purple piece could catch you there. Find a safe square.",
+  "say": "Uh oh! A purple piece could catch you there. Find a safe square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "2deee02c367f",
+  "speaker": "kofi",
+  "text": "We never tag a king. Kings are too important! We just say check.",
+  "say": "We never tag a king. Kings are too important! We just say check.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "597468e77f1b",
+  "speaker": "kofi",
+  "text": "That's not check yet. Your piece needs to look right at Mo's king.",
+  "say": "That's not check yet. Your piece needs to look right at Mo's king.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "b77cf015dd97",
+  "speaker": "kofi",
+  "text": "Hmm, your piece can still be caught. Move it to a safe square.",
+  "say": "Hmm, your piece can still be caught. Move it to a safe square.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "cd1274f73ead",
+  "speaker": "kofi",
+  "text": "Your king is still in check! Step away, tag the attacker, or block the line.",
+  "say": "Your king is still in check! Step away, tag the attacker, or block the line.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "7f2b54a8161d",
+  "speaker": "kofi",
+  "text": "Check! But Mo's king can still get away. Try another move.",
+  "say": "Check! But Mo's king can still get away. Try another move.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "46f779fe5b62",
+  "speaker": "kofi",
+  "text": "Safe and sound!",
+  "say": "Safe and sound!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "d87c28919f16",
+  "speaker": "kofi",
+  "text": "Check! You found it!",
+  "say": "Check! You found it!",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "c19039e96d15",
+  "speaker": "kofi",
+  "text": "Phew! The king is safe now.",
+  "say": "Phew! The king is safe now.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ },
+ {
+  "id": "e64f8b55d07e",
+  "speaker": "kofi",
+  "text": "Checkmate! Mo's king has no way out.",
+  "say": "Checkmate! Mo's king has no way out.",
+  "exaggeration": 0.5,
+  "cfg": 0.5
+ }
+]

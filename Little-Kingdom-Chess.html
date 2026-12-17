@@ -204,6 +204,8 @@ button:focus-visible,input:focus-visible,.sq:focus-visible{outline:3px solid var
 .pz.sel svg{animation:hop .6s ease-in-out infinite}
 .pz.gone{animation:poof .35s forwards}
 .pz.guard svg{filter:drop-shadow(0 0 4px rgba(229,72,77,.9))}
+.sq.chk::before{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:0 0 0 4px #E5484D,0 0 14px 4px rgba(229,72,77,.55);pointer-events:none;z-index:0}
+.sq.esc::before{content:"";position:absolute;inset:6%;border-radius:12px;background:rgba(255,216,77,.6);box-shadow:0 0 0 4px #FFD84D;pointer-events:none}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8%)}}
 @keyframes poof{to{transform:scale(1.4);opacity:0}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -502,6 +504,7 @@ th{font-size:13px;color:var(--soft);font-weight:700}
 .demo{position:relative;width:clamp(170px,32svh,260px);aspect-ratio:1;display:grid;border-radius:12px;box-shadow:0 0 0 6px var(--land-deep),0 10px 0 6px var(--shade);background:var(--sq-light);overflow:hidden;animation:pop .4s cubic-bezier(.34,1.4,.5,1)}
 .demo .dsq{position:relative;background:var(--sq-light)}
 .demo .dsq.dk{background:var(--land)}
+.demo .dsq.chk{box-shadow:inset 0 0 0 4px #E5484D}
 .demo .dsq.danger{background-image:repeating-linear-gradient(45deg,rgba(229,72,77,.55) 0 6px,rgba(229,72,77,.25) 6px 12px);transition:background .4s}
 .demo .dsq.glow{box-shadow:inset 0 0 0 999px rgba(255,190,59,.45)}
 .demo .ddot{position:absolute;inset:34%;border-radius:50%;background:rgba(31,45,72,.34);animation:dotIn .35s ease-out both}
@@ -624,7 +627,7 @@ body.has-side #app{padding-bottom:110px}
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script>
 /*ENGINE START*/
-const APP_VERSION='1.4';
+const APP_VERSION='1.5';
 const LANDS = [
   {id:'pawn',   name:'Pawn Village',   piece:'P', guide:'Penny the Pawn',   color:'#7DB57F', deep:'#4E8A55'},
   {id:'rook',   name:'Rook Tower',     piece:'R', guide:'Rocky the Rook',   color:'#7397CC', deep:'#4A6EA6'},
@@ -632,14 +635,21 @@ const LANDS = [
   {id:'queen',  name:'Queen Palace',   piece:'Q', guide:'Queen Quinn',      color:'#9E84D4', deep:'#7158AD'},
   {id:'king',   name:'King Castle',    piece:'K', guide:'King Kofi',        color:'#E2AE52', deep:'#B7822A'},
   {id:'knight', name:'Knight Forest',  piece:'N', guide:'Kip the Knight',   color:'#53A792', deep:'#2F7C69'},
-  {id:'arena',  name:'Champion Arena', piece:'T', guide:'Queen Quinn',      color:'#E07F6A', deep:'#B4553F'}
+  {id:'arena',  name:'Champion Arena', piece:'T', guide:'Queen Quinn',      color:'#E07F6A', deep:'#B4553F'},
+  {id:'school', name:"Mo's Chess School", piece:'K', guide:'King Kofi',     color:'#5FA3C4', deep:'#3A7896', learn:'check and checkmate'}
 ];
+// Lands that teach one piece earn a medal. The Champion Arena and Mo's Chess School do not.
+const isPieceLand=l=>!!l&&l.id!=='arena'&&l.id!=='school';
+const landIcon=l=>l.id==='school'?pieceSVG('K','foe'):pieceSVG(l.piece,'mine');
 
 // Map legend: P R B Q K N = your pieces, p r b q k n = purple pieces to catch,
 // * = star, C = crown, # = rock, 1/2/3 = purple guard rook/bishop/queen (can't be caught; they guard lines)
 // Every map is a real 8x8 board. Row 0 is rank 8 (top), row 7 is rank 1 (bottom). Columns a-h left to right.
 // P R B Q K N = your pieces, p r b q k n = purple pieces to tag, * = star, C = crown, # = rock,
 // 1/2/3 = purple guard rook/bishop/queen (can't be caught; they guard their lines)
+// 4 = Mo's purple king (never tagged). Round flags: safe (pieces never stop on watched squares),
+// watch (every purple piece watches its squares), goal (one-move puzzle: rescue | check | escape | mate),
+// hideDanger (red squares appear only after a wrong tap).
 const E8='........';
 const LESSONS = [
   // ---------- Pawn Village ----------
@@ -807,6 +817,41 @@ const LESSONS = [
    rounds:[
     {map:['*......*',E8,'..*.....','.....*..',E8,E8,E8,'.N.Q....'], dots:true, tip:'Pick the piece that can reach each star.'},
     {map:['*.#....*',E8,'....*...','#.....*.',E8,'..*.....',E8,'.N.Q....'], dots:false, tip:'Champion round! Plan it out.'}
+   ]},
+
+  // ---------- Mo's Chess School ----------
+  {id:'c1', land:'school', title:'Is it safe?',
+   story:"Before every move, ask: is it safe? Never stop on a square where a purple piece could catch you.",
+   recap:{text:"Before you move, always ask: is it safe? Don't stop on a square that a purple piece is watching.", map:[E8,E8,'.....2..',E8,E8,'.R......',E8,E8], safe:true},
+   rounds:[
+    {map:['..2.....',E8,'.......*',E8,E8,E8,E8,'R.......'], safe:true, dots:true, tip:'Red squares are watched. Find a safe path to the star.'},
+    {map:[E8,'.B......','.....2..',E8,'...R....',E8,E8,E8], safe:true, goal:'rescue', dots:true, tip:'Oh no! One of your pieces is in danger. Move it to a safe square.'},
+    {map:[E8,'.*......',E8,'....1...',E8,'......*.',E8,'Q.......'], safe:true, hideDanger:true, dots:false, tip:"No red squares this time. Look at the purple rook's lines before you move."}
+   ]},
+  {id:'c2', land:'school', title:'Check!',
+   story:"When your piece is looking right at Mo's king, that is called check. We never tag a king. We just say check!",
+   recap:{text:"Check means your piece is looking right at the other king. We never tag a king. We just say check!", map:['....4...',E8,E8,E8,E8,E8,E8,'....R...'], noDanger:true},
+   rounds:[
+    {map:['....4...',E8,E8,E8,E8,E8,E8,'R.......'], goal:'check', dots:true, tip:"Move the rook so it looks right at Mo's king."},
+    {map:['...4....',E8,E8,E8,E8,E8,E8,'....B...'], goal:'check', dots:true, tip:'Now the bishop. Find a slanty line to the king.'},
+    {map:[E8,'.....4..',E8,E8,E8,'.....N..',E8,E8], goal:'check', dots:false, tip:'Can a knight give check? Remember the L!'}
+   ]},
+  {id:'c3', land:'school', title:'Out of check',
+   story:"When your king is in check, get him safe right away. Step away, tag the attacker, or block the line!",
+   recap:{text:"To get out of check, the king can step away, a friend can tag the attacker, or a friend can block the line.", map:['....r...',E8,E8,E8,E8,E8,E8,'....K...'], watch:true},
+   rounds:[
+    {map:['....r...',E8,E8,E8,E8,E8,E8,'....K...'], watch:true, goal:'escape', dots:true, tip:"Check! Step the king out of the rook's line."},
+    {map:[E8,E8,E8,'....B...',E8,E8,'......PP','r......K'], watch:true, goal:'escape', dots:true, tip:"The king can't step away this time. Can a friend tag the rook?"},
+    {map:['...R....',E8,E8,E8,E8,E8,'......PP','r......K'], watch:true, goal:'escape', dots:true, tip:'Nobody can tag the rook now. Can a friend block the line?'},
+    {map:[E8,E8,E8,E8,'.b......',E8,'..N.....','....K...'], watch:true, goal:'escape', hideDanger:true, dots:false, tip:'Check from the bishop! You choose how to get safe.'}
+   ]},
+  {id:'c4', land:'school', title:'Checkmate',
+   story:"Checkmate is check with no way out. The king can't step away, and nobody can tag or block. That wins the game!",
+   recap:{text:"Checkmate is check, and the king has no way out. That wins the game!", map:['R.....4.','.....ppp',E8,E8,E8,E8,E8,'......K.'], noDanger:true},
+   rounds:[
+    {map:['......4.','.....ppp',E8,E8,E8,E8,E8,'R.....K.'], goal:'mate', dots:true, tip:"Mo's king is stuck behind his pawns. Can the rook give checkmate?"},
+    {map:['.......4',E8,'......K.',E8,E8,E8,'Q.......',E8], goal:'mate', dots:true, tip:'The queen and the king work together. Find checkmate!'},
+    {map:['4.......',E8,'.K......',E8,E8,E8,E8,'.......R'], goal:'mate', dots:false, tip:'Last one! The rook and the king together. No dots now.'}
    ]}
 ];
 
@@ -815,7 +860,7 @@ const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
 
 function parseRound(r){
   const rows=r.map.length, cols=r.map[0].length;
-  const st={cols,rows,rocks:new Set(),mine:[],foes:[],targets:[],promote:!!r.promote};
+  const st={cols,rows,rocks:new Set(),mine:[],foes:[],targets:[],promote:!!r.promote,safe:!!r.safe,watch:!!r.watch};
   let n=0;
   r.map.forEach((line,y)=>[...line].forEach((ch,x)=>{
     if(ch==='#') st.rocks.add(x+','+y);
@@ -823,6 +868,7 @@ function parseRound(r){
     else if('PRBQKN'.includes(ch)) st.mine.push({id:'m'+(n++),t:ch,x,y});
     else if('prbqkn'.includes(ch)) st.foes.push({id:'f'+(n++),t:ch.toUpperCase(),x,y,guard:false});
     else if('123'.includes(ch)) st.foes.push({id:'g'+(n++),t:{1:'R',2:'B',3:'Q'}[ch],x,y,guard:true});
+    else if(ch==='4') st.foes.push({id:'g'+(n++),t:'K',x,y,guard:true,royal:true});
   }));
   return st;
 }
@@ -842,13 +888,50 @@ function attacked(st,exId){
   const s=new Set();
   const blocked=(x,y)=>st.rocks.has(x+','+y)||st.mine.some(p=>p.id!==exId&&p.x===x&&p.y===y)||st.foes.some(f=>f.x===x&&f.y===y);
   for(const g of st.foes){
-    if(!g.guard) continue;
+    if(!g.guard&&!st.watch) continue;
+    if(g.t==='K'||g.t==='N'){for(const [dx,dy] of (g.t==='K'?ORTH.concat(DIAG):KN)){const x=g.x+dx,y=g.y+dy;if(inB(st,x,y)) s.add(x+','+y);}continue;}
+    if(g.t==='P'){for(const dx of [-1,1]){const x=g.x+dx,y=g.y+1;if(inB(st,x,y)) s.add(x+','+y);}continue;}
     const dirs=g.t==='R'?ORTH:g.t==='B'?DIAG:ORTH.concat(DIAG);
     for(const [dx,dy] of dirs){let x=g.x+dx,y=g.y+dy;while(inB(st,x,y)){s.add(x+','+y);if(blocked(x,y))break;x+=dx;y+=dy;}}
   }
   return s;
 }
-function movesFor(st,p,side){
+// Squares your pieces are looking at (used for check and checkmate).
+function mineAttacks(st){
+  const s=new Set();
+  const blocked=(x,y)=>!!occ(st,x,y);
+  for(const p of st.mine){
+    if(p.t==='K'||p.t==='N'){for(const [dx,dy] of (p.t==='K'?ORTH.concat(DIAG):KN)){const x=p.x+dx,y=p.y+dy;if(inB(st,x,y)) s.add(x+','+y);}continue;}
+    if(p.t==='P'){for(const dx of [-1,1]){const x=p.x+dx,y=p.y-1;if(inB(st,x,y)) s.add(x+','+y);}continue;}
+    const dirs=p.t==='R'?ORTH:p.t==='B'?DIAG:ORTH.concat(DIAG);
+    for(const [dx,dy] of dirs){let x=p.x+dx,y=p.y+dy;while(inB(st,x,y)){s.add(x+','+y);if(blocked(x,y))break;x+=dx;y+=dy;}}
+  }
+  return s;
+}
+const royalOf=st=>st.foes.find(f=>f.royal);
+function inCheckRoyal(st){const k=royalOf(st);return !!k&&mineAttacks(st).has(k.x+','+k.y);}
+function myKingInCheck(st){const k=st.mine.find(p=>p.t==='K');return !!k&&attacked(Object.assign({},st,{watch:true})).has(k.x+','+k.y);}
+// Where Mo's king (or any purple piece) can still save the king. Empty list means checkmate.
+function royalEscapes(st){
+  const out=[];
+  for(const f of st.foes) for(const mv of movesFor(st,f,'foe')){
+    const n=applyMove(st,f.id,mv,'foe').st;
+    if(!inCheckRoyal(n)) out.push({pid:f.id,mv,king:!!f.royal});
+  }
+  return out;
+}
+function goalMet(st,goal){
+  if(goal==='rescue'){const a=attacked(st);return !st.mine.some(p=>a.has(p.x+','+p.y));}
+  if(goal==='check') return inCheckRoyal(st);
+  if(goal==='escape') return !myKingInCheck(st);
+  if(goal==='mate') return inCheckRoyal(st)&&royalEscapes(st).length===0;
+  return false;
+}
+function goalMove(st,goal){
+  for(const p of st.mine) for(const mv of movesFor(st,p,'mine')) if(goalMet(applyMove(st,p.id,mv,'mine').st,goal)) return {pid:p.id,mv};
+  return null;
+}
+function movesFor(st,p,side,raw){
   side=side||'mine';
   const out=[];
   const look=(x,y)=>{const o=occ(st,x,y);if(!o) return 'empty';if(o.k==='rock'||o.k==='guard') return 'block';
@@ -870,7 +953,9 @@ function movesFor(st,p,side){
     }
     for(const dx of [-1,1]){const x=p.x+dx;if(inB(st,x,y1)&&look(x,y1)==='enemy') out.push({x,y:y1,cap:true});}
   }
-  if(p.t==='K'&&side==='mine'&&st.foes.some(f=>f.guard)){const a=attacked(st,p.id);return out.filter(m=>!a.has(m.x+','+m.y));}
+  if(raw) return out;
+  if(p.t==='K'&&side==='mine'&&(st.watch||st.foes.some(f=>f.guard))){const a=attacked(st,p.id);return out.filter(m=>!a.has(m.x+','+m.y));}
+  if(side==='mine'&&st.safe&&st.foes.some(f=>f.guard)){const a=attacked(st,p.id);return out.filter(m=>!a.has(m.x+','+m.y));}
   return out;
 }
 function cloneSt(st){return Object.assign({},st,{mine:st.mine.map(p=>Object.assign({},p)),foes:st.foes.map(f=>Object.assign({},f)),targets:st.targets.map(t=>Object.assign({},t))});}
@@ -959,13 +1044,22 @@ const PHR={
   recapStart:"Let's remember everything you've learned!",
   recapEmpty:'Play your first lesson, then come back here to remember what you learned.',
   recapEnd:'You know so much! Ready to play?',
-  brk:"You've played for fifteen minutes. Great work! Maybe time for a brain break?"
+  brk:"You've played for fifteen minutes. Great work! Maybe time for a brain break?",
+  // Mo's Chess School (spoken by King Kofi)
+  unsafe:"Uh oh! A purple piece could catch you there. Find a safe square.",
+  noTagKing:"We never tag a king. Kings are too important! We just say check.",
+  notCheck:"That's not check yet. Your piece needs to look right at Mo's king.",
+  stillDanger:"Hmm, your piece can still be caught. Move it to a safe square.",
+  stillCheck:"Your king is still in check! Step away, tag the attacker, or block the line.",
+  notMate:"Check! But Mo's king can still get away. Try another move.",
+  goalDone:{rescue:"Safe and sound!",check:"Check! You found it!",escape:"Phew! The king is safe now.",mate:"Checkmate! Mo's king has no way out."}
 };
+const SCHOOL_KEYS=['unsafe','noTagKing','notCheck','stillDanger','stillCheck','notMate','goalDone'];
 const GUIDE_KEYS=['tapFirst','purpleFirst','guard','ouch','pawnStraight','cant','hint','promoted','praise','stuck','perfect','great','did','shorter','munched','winFar','winAll','winMore','loseFar','loseAll','loseMore','tie','again','tieAgain'];
 function guideLines(){const out=[];for(const k of GUIDE_KEYS){const v=PHR[k];if(typeof v==='string') out.push(v);else if(Array.isArray(v)) out.push(...v);else out.push(...Object.values(v));}return out;}
 function allSpoken(LESSONS,ST){
   const out=new Map();const add=(sp,t)=>{if(t) out.set(sp+'|'+t,[sp,t]);};
-  for(const k in PHR) if(!GUIDE_KEYS.includes(k)){const v=PHR[k];[].concat(typeof v==='object'&&!Array.isArray(v)?Object.values(v):v).forEach(t=>add('N',t));}
+  for(const k in PHR) if(!GUIDE_KEYS.includes(k)&&!SCHOOL_KEYS.includes(k)){const v=PHR[k];[].concat(typeof v==='object'&&!Array.isArray(v)?Object.values(v):v).forEach(t=>add('N',t));}
   ST.PROLOGUE.forEach(([s,t])=>add(s,t));
   if(ST.SUMMARY){Object.values(ST.SUMMARY).forEach(t=>add('N',t));[ST.SOFAR_START,ST.SOFAR_END,ST.SOFAR_EMPTY].forEach(t=>add('N',t));}
   if(ST.WARM){Object.values(ST.WARM.lead).forEach(t=>add('N',t));[ST.WARM.two,ST.WARM.bye1,ST.WARM.bye2].forEach(t=>add('N',t));
@@ -975,7 +1069,7 @@ function allSpoken(LESSONS,ST){
   for(const id in ST.STORY){const sc=ST.STORY[id];[...(sc.intro||[]),...(sc.outro||[])].forEach(([s,t])=>add(s,t));}
   const guides=new Set(Object.values(ST.LAND_GUIDE));
   for(const L of LESSONS){const g=ST.LAND_GUIDE[L.land];if(L.tip) add(g,L.tip);(L.rounds||[]).forEach(r=>add(g,r.tip));if(L.recap) add('N',L.recap.text);}
-  const NEED={penny:{pieces:'PQ',war:1,pawn:1,promo:1},rocky:{pieces:'R'},bella:{pieces:'B'},quinn:{pieces:'QRBNP',war:1,pawn:1},kofi:{pieces:'K',guard:1},kip:{pieces:'N'}};
+  const NEED={penny:{pieces:'PQ',war:1,pawn:1,promo:1},rocky:{pieces:'R'},bella:{pieces:'B'},quinn:{pieces:'QRBNP',war:1,pawn:1},kofi:{pieces:'KRBNQ',guard:1,school:1},kip:{pieces:'N'}};
   for(const g of guides){const n=NEED[g];
     for(const k of GUIDE_KEYS){
       if(['guard','ouch'].includes(k)&&!n.guard) continue;
@@ -985,7 +1079,9 @@ function allSpoken(LESSONS,ST){
       const v=PHR[k];
       if(k==='cant'||k==='hint'){for(const p of n.pieces) add(g,v[p]);}
       else [].concat(v).forEach(t=>add(g,t));
-    }}
+    }
+    if(n.school) for(const k of SCHOOL_KEYS){const v=PHR[k];[].concat(typeof v==='object'&&!Array.isArray(v)?Object.values(v):v).forEach(t=>add(g,t));}
+  }
   return [...out.values()];
 }
 
@@ -1000,7 +1096,7 @@ const SPEAKERS={
   kip:{name:'Kip the Knight',piece:'N',land:'knight'},
   mo:{name:'Mo the Wizard'}
 };
-const LAND_GUIDE={pawn:'penny',rook:'rocky',bishop:'bella',queen:'quinn',king:'kofi',knight:'kip',arena:'quinn'};
+const LAND_GUIDE={pawn:'penny',rook:'rocky',bishop:'bella',queen:'quinn',king:'kofi',knight:'kip',arena:'quinn',school:'kofi'};
 
 // Daily adventure: a set number of lessons per day, then a calm goodnight. No cliffhangers at the end of a day.
 const NIGHT={
@@ -1041,6 +1137,10 @@ const NIGHT={
     a1:"Tomorrow, all your friends will team up together.",
     a2:"Tomorrow, there will be a big pawn game.",
     a3:"Tomorrow, the royal team will play together.",
+    c1:"Tomorrow, a little letter will float down from Mo's tower.",
+    c2:"Tomorrow, Mo wants to show you his purple king.",
+    c3:"Tomorrow, Mo will try to give King Kofi a check.",
+    c4:"Tomorrow, Mo has one last question for his chess school.",
     done:"Tomorrow, you can visit any of your friends again."},
   jobs:{
     pawn:["Show a grown-up how a pawn walks. Use your finger on the table: step, step, and tag on the slant!","Find something in your house that is small but brave, just like Penny."],
@@ -1049,7 +1149,8 @@ const NIGHT={
     queen:["Tell a grown-up the two ways Queen Quinn can move: straight, and on the slant.","Find something in your house that sparkles, like the palace."],
     king:["Walk around the room taking one little step at a time, like King Kofi.","Tell a grown-up why the king has to be careful."],
     knight:["Hop in an L shape on the floor: two big steps, then one to the side!","Show a grown-up how Kip jumps, with your fingers on the table."],
-    arena:["Ask a grown-up to play a little chess game with you on a real board.","Tell a grown-up which chess friend is your favorite, and why."]}
+    arena:["Ask a grown-up to play a little chess game with you on a real board.","Tell a grown-up which chess friend is your favorite, and why."],
+    school:["Before you move a toy across the floor, ask out loud: is it safe? Just like Mo.","Tell a grown-up the three ways to get out of check: step away, tag, or block."]}
 };
 const MOON_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 3.2a8.8 8.8 0 1 0 5.6 15.5A7.2 7.2 0 0 1 15.6 3.2z" fill="#FFD84D" stroke="#C98A00" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="12" r="1.1" fill="#E7B92E"/><circle cx="13" cy="16.5" r=".8" fill="#E7B92E"/></svg>';
 
@@ -1245,7 +1346,46 @@ const STORY={
     ['mo',"I'm sorry I sneezed all your stars away. Can I be your friend?"],
     ['quinn',"Of course, Mo. Friends play chess together!"],
     ['N',"And the stars floated back into the sky, twinkling brighter than ever."],
-    ['N',"The end. Or is it just the beginning?"]]}
+    ['N',"The end. Or is it just the beginning?"]]},
+
+  // ---------- Mo's Chess School ----------
+  c1:{intro:[
+    ['N',"One morning, a little letter came floating down from Mo's tower. It was tied with a purple ribbon."],
+    ['mo',"Dear friends, I want to learn to play real chess, just like you. Will you teach me? Love, Mo."],
+    ['kofi',"Ho ho! Of course we will! Let's turn Mo's tower into a chess school."],
+    ['kofi',"Lesson one. Before you move, always ask: is it safe?"],
+    ['kofi',"If a purple piece could catch you on a square, don't stop there. Find a safe square instead."]],
+   outro:[
+    ['mo',"Is it safe? Is it safe? I'll ask that every time!"],
+    ['N',"Mo wrote it down in his little notebook, and drew a star next to it."]]},
+  c2:{intro:[
+    ['N',"The next day, Mo set up a purple king in the middle of his school."],
+    ['mo',"This is my king. What happens if one of your pieces looks right at him?"],
+    ['kofi',"That is called check! It means: watch out, your king could be caught."],
+    ['kofi',"But we never tag a king. Kings are too important. We just say check!"]],
+   outro:[
+    ['mo',"Check! Check! I love saying check!"],
+    ['N',"Mo giggled so much that his hat slipped down over his eyes."]]},
+  c3:{intro:[
+    ['N',"Now it was Mo's turn to try. He pointed his purple rook at King Kofi."],
+    ['mo',"Check! Did I do it right?"],
+    ['kofi',"Ho ho! You did! Now I must get safe, right away. There are three ways."],
+    ['kofi',"One. I can step out of the way."],
+    ['kofi',"Two. A friend can tag the attacker."],
+    ['kofi',"Three. A friend can stand in the way, and block the line."]],
+   outro:[
+    ['kofi',"Safe again! Thank you, helper."],
+    ['N',"Mo clapped his hands. Step away, tag, or block, he said. I'll remember."]]},
+  c4:{intro:[
+    ['N',"On the last day of school, Mo had one more question."],
+    ['mo',"What if the king is in check, and there is no way out at all?"],
+    ['kofi',"That is called checkmate. No stepping away, no tagging, and no blocking."],
+    ['quinn',"And checkmate wins the whole game. Let's practice it together!"]],
+   outro:[
+    ['mo',"Checkmate! I did it! Thank you for teaching me, everyone."],
+    ['kofi',"Ho ho! You're a real chess player now, Mo."],
+    ['N',"That night, Mo hung a shiny thank-you star over his tower, so the whole kingdom could see it."],
+    ['N',"And everyone in the Little Kingdom slept soundly, dreaming happy chess dreams."]]}
 };
 
 // "Story so far" summaries, read by the storyteller
@@ -1275,7 +1415,11 @@ const SUMMARY={
   n3:"Kip tagged the Purple Pals hiding behind the trees.",
   a1:"At the Champion Arena, you used two pieces together as a team.",
   a2:"You won the Big Pawn Battle, and Mo gave back the brightest star of all.",
-  a3:"Mo said sorry, everyone became friends, and the stars floated back into the sky."
+  a3:"Mo said sorry, everyone became friends, and the stars floated back into the sky.",
+  c1:"A letter came from Mo's tower. Mo wanted to learn real chess, so King Kofi taught everyone to ask: is it safe?",
+  c2:"Mo set up his purple king, and you learned that looking right at a king is called check.",
+  c3:"Mo gave King Kofi a check, and you kept the King safe: step away, tag, or block.",
+  c4:"You showed Mo checkmate, and he hung a thank-you star over his tower."
 };
 
 // Warm-up visits: friends from earlier lands drop by at the start of a lesson.
@@ -1303,7 +1447,11 @@ const WARM={
 "n3": "Between the tall trees, a friendly voice called out.",
 "a1": "At the gates of the Champion Arena, an old friend was waiting.",
 "a2": "Before the Big Pawn Battle, a friend came to wish our helper luck.",
-"a3": "High up in the arena, a friend waved hello."
+"a3": "High up in the arena, a friend waved hello.",
+"c1": "At the door of Mo's tower, an old friend was waiting.",
+"c2": "On the stairs of Mo's chess school, someone called hello.",
+"c3": "Before Mo's turn, an old friend popped in to visit.",
+"c4": "On the last day of school, a friend came to watch."
 },
 "lines": {
 "penny": {
@@ -1845,7 +1993,7 @@ function renderWelcome(){
 function renderHome(){
   const nx=nextLesson(), ts=totalStars(), asleep=isAsleep(), t=today();
   const name=S.name?esc(S.name):'friend';
-  const medals=LANDS.filter(l=>l.id!=='arena').map(l=>{const on=landDone(l.id);return `<div class="medal ${on?'':'off'}"><div class="disc" style="${on?`background:${l.color}`:''}">${pieceSVG(l.piece,'mine')}</div><b>${l.name.split(' ')[0]}</b><small>${on?'Learned!':'Not yet'}</small></div>`;}).join('');
+  const medals=LANDS.filter(isPieceLand).map(l=>{const on=landDone(l.id);return `<div class="medal ${on?'':'off'}"><div class="disc" style="${on?`background:${l.color}`:''}">${pieceSVG(l.piece,'mine')}</div><b>${l.name.split(' ')[0]}</b><small>${on?'Learned!':'Not yet'}</small></div>`;}).join('');
   const learned=LESSONS.filter(l=>l.recap&&lessonDone(l.id)).length;
   app.innerHTML=`<header class="topbar"><button class="chip" data-act="welcome" aria-label="Switch player">${ICON.back}Players</button>${holdBtn()}</header>
   <section class="hero">
@@ -1860,7 +2008,7 @@ function renderHome(){
   </section>
   ${asleep?`<section class="night-card"><span class="big-moon">${MOON_SVG}</span><div><h2>The kingdom is asleep</h2><p>${t.preview?esc(t.preview):'New adventures tomorrow!'}</p>
     ${t.job?`<div class="job"><span><b>Your little job:</b> ${esc(t.job)}</span><button class="btn" data-act="job">${ICON.speak}Hear it</button></div>`:''}</div></section>`:''}
-  <div class="section-h"><h2>Pieces I know</h2><span>${LANDS.filter(l=>l.id!=='arena'&&landDone(l.id)).length} of 6</span></div>
+  <div class="section-h"><h2>Pieces I know</h2><span>${LANDS.filter(l=>isPieceLand(l)&&landDone(l.id)).length} of 6</span></div>
   <div class="shelf">${medals}</div>`;
   bindHold();
   app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{sfx.tap();const a=b.dataset.act;
@@ -1889,7 +2037,7 @@ function renderMap(){
         ${cur?`<span class="me" style="${meSide}">${avatarSVG(S.avatar,{label:'You are here'})}</span>`:''}
       </button>`;}).join('');
     html+=`<section class="land ${locked?'locked':''}" style="${landVars(l)}">
-      <div class="land-h"><div class="disc">${pieceSVG(l.piece,'mine')}</div><div><h2>${l.name}</h2><p>${locked?'Finish the land before to open':'with '+l.guide}</p></div>
+      <div class="land-h"><div class="disc">${landIcon(l)}</div><div><h2>${l.name}</h2><p>${locked?'Finish the land before to open':'with '+l.guide}</p></div>
         <div class="prog">${starSVG(true)}${got}/${ls.length*3}</div></div>
       <div class="trail" style="height:${ls.length*RH+10}px">
         <svg class="path" viewBox="0 0 100 ${ls.length*RH+10}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${locked?'var(--line)':l.color}" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
@@ -2016,13 +2164,14 @@ function renderGrown(){
     <li>Pieces come one at a time: pawn, rook, bishop, queen, king, then knight. Every puzzle is on a real 8×8 board with a–h and 1–8 labels, so she learns real square names along the way.</li>
     <li>Early rounds show dots for legal moves. Later rounds hide them so she has to remember the move. Tapping a wrong square shows the dots again.</li>
     <li>Stars reward efficient paths, not speed. Using a hint caps a round at 2 stars. There is no way to fail a puzzle; she can always restart.</li>
+    <li>Mo's Chess School comes after the Champion Arena. It teaches safety and check in four lessons: is it safe?, check, getting out of check, and checkmate in one move. These puzzles ask for one move each. A wrong move slides back after a short reason, so she can try again; fewer tries earn more stars.</li>
     <li>Pawn Race and Big Pawn Battle are real games against a simple computer. After two losses the computer plays more gently.</li>
     <li>Each lesson opens with a short story scene. A storyteller moves the story along, and each piece speaks in its own voice. The story waits on each line until she taps Next (it pulses once the line has been read), or Skip story.</li>
     <li>Recap replays every rule she has learned so far, with a board and the storyteller.</li>
     <li>Warm-ups: at the start of a lesson, one or two friends from earlier lands drop by with a quick, freshly made puzzle and no dots, so she has to remember the move. A clean recall pushes that piece's next visit further out (1, 3, 7, 14, then 30 days). A struggle (a hint, two wrong taps, or a restart) brings the friend back at the very next lesson. Warm-ups never change her stars.</li>
     <li>Daily adventure: each day has a set number of lessons (the stepping stones, with a moon at the end). Before the last one the storyteller says it is the last stop, and the last puzzle is announced too. Then a quiet goodnight scene plays: the guide says goodnight, tomorrow gets a gentle preview (no cliffhangers), and she gets a small job to do away from the screen. After that the kingdom sleeps until tomorrow (it resets at 4 am). "Open one more today" adds one extra lesson if you choose.</li>
     <li>Rewards are fixed: stars per lesson and dress-up items at set star totals. No streaks to lose, no surprise prizes.</li></ul></div>
-  <div class="panel"><h2>Left out on purpose</h2><p>Castling, en passant, check and checkmate are not taught yet. The King Castle "danger squares" lesson builds the idea behind check.</p></div>
+  <div class="panel"><h2>Left out on purpose</h2><p>Castling, en passant and stalemate are not taught yet. Check and checkmate are taught in Mo's Chess School, always as one-move puzzles, building on the King Castle "danger squares" lesson.</p></div>
   <div class="panel"><h2>About and license</h2>
     <p style="margin-bottom:8px"><b>Little Kingdom Chess</b> was created by <b>Vidya Sagar Ronanki</b>. Version ${APP_VERSION}.</p>
     <p style="margin-bottom:8px">&copy; 2026 Vidya Sagar Ronanki. This game is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)</a>.</p>
@@ -2084,7 +2233,12 @@ function drawBoard(ctx,boardId){
   const moves=sel&&(!ctx.war||ctx.turn==='me')?movesFor(st,sel,'mine'):[];
   const showDots=ctx.showDots;
   const hasGuards=st.foes.some(f=>f.guard);
-  const danger=hasGuards?attacked(st,(st.mine.find(p=>p.t==='K')||{}).id):new Set();
+  const showDanger=(hasGuards||st.watch)&&!ctx.noDanger&&!(ctx.hideDanger&&!ctx.wrongDots);
+  const danger=showDanger?attacked(st,((sel&&st.safe)?sel:(st.mine.find(p=>p.t==='K')||{})).id):new Set();
+  const chk=new Set();
+  {const rk=royalOf(st);if(rk&&inCheckRoyal(st)) chk.add(rk.x+','+rk.y);
+   const mk=st.mine.find(p=>p.t==='K');if(mk&&st.watch&&myKingInCheck(st)) chk.add(mk.x+','+mk.y);}
+  const esc=new Set((ctx.glow||[]).map(([x,y])=>x+','+y));
   board.querySelectorAll('.sq').forEach(sq=>{
     const x=+sq.dataset.x,y=+sq.dataset.y,k=x+','+y;
     let inner='';
@@ -2097,10 +2251,11 @@ function drawBoard(ctx,boardId){
     sq.classList.toggle('cap',!!(mv&&mv.cap&&showDots));
     sq.classList.toggle('danger',danger.has(k)&&!st.rocks.has(k)&&!st.foes.some(f=>f.x===x&&f.y===y));
     sq.classList.toggle('sel',!!(sel&&sel.x===x&&sel.y===y));
+    sq.classList.toggle('chk',chk.has(k));sq.classList.toggle('esc',esc.has(k));
     sq.classList.toggle('hint',!!(ctx.hint&&((ctx.hint.x===x&&ctx.hint.y===y)||(ctx.hint.px===x&&ctx.hint.py===y))));
     sq.classList.toggle('last',!!(ctx.last&&ctx.last.some(s=>s[0]===x&&s[1]===y)));
     if(sq.tagName==='BUTTON'){const o=occ(st,x,y);
-      sq.setAttribute('aria-label',`${String.fromCharCode(97+x)}${8-y}${o&&o.p?(o.k==='mine'?', your '+NAMES[o.p.t]:', purple '+NAMES[o.p.t]):''}${t?', '+t.kind:''}${st.rocks.has(k)?', rock':''}${mv&&showDots?', you can move here':''}`);}
+      sq.setAttribute('aria-label',`${String.fromCharCode(97+x)}${8-y}${o&&o.p?(o.k==='mine'?', your '+NAMES[o.p.t]:', purple '+NAMES[o.p.t]):''}${chk.has(k)?', in check':''}${t?', '+t.kind:''}${st.rocks.has(k)?', rock':''}${mv&&showDots?', you can move here':''}`);}
   });
   const layer=board.querySelector('.layer'), seen=new Set();
   const all=st.mine.map(p=>[p,'mine']).concat(st.foes.map(f=>[f,'foe']));
@@ -2109,7 +2264,7 @@ function drawBoard(ctx,boardId){
     let el=ctx.pieceEls[p.id];
     if(!el||el.dataset.t!==p.t){if(el) el.remove();el=document.createElement('div');el.className='pz';el.dataset.t=p.t;el.innerHTML=pieceSVG(p.t,side);layer.appendChild(el);ctx.pieceEls[p.id]=el;}
     el.style.left=(p.x*12.5)+'%';el.style.top=(p.y*12.5)+'%';
-    el.classList.toggle('sel',p.id===ctx.selected);el.classList.toggle('guard',!!p.guard);
+    el.classList.toggle('sel',p.id===ctx.selected);el.classList.toggle('guard',!!p.guard&&!p.royal);
   }
   for(const id in ctx.pieceEls){if(!seen.has(id)){const el=ctx.pieceEls[id];el.classList.add('gone');setTimeout(()=>el.remove(),380);delete ctx.pieceEls[id];}}
 }
@@ -2131,7 +2286,7 @@ function renderRecap(){
     return;
   }
   if(R.i>=n){
-    const medals=LANDS.filter(l=>l.id!=='arena'&&LESSONS.some(x=>x.land===l.id&&lessonDone(x.id))).map(l=>`<div class="disc" style="background:${l.color}">${pieceSVG(l.piece,'mine')}</div>`).join('');
+    const medals=LANDS.filter(l=>isPieceLand(l)&&LESSONS.some(x=>x.land===l.id&&lessonDone(x.id))).map(l=>`<div class="disc" style="background:${l.color}">${pieceSVG(l.piece,'mine')}</div>`).join('');
     const nx=nextLesson();
     app.innerHTML=`<header class="topbar">${backBtn('home','Back home')}<h1 style="font-size:24px">Recap</h1><span></span></header>
     <section class="story"><div class="recap-medals">${medals}</div><h2>${PHR.recapEnd}</h2>
@@ -2143,15 +2298,15 @@ function renderRecap(){
     return;
   }
   const L=slides[R.i], land=landOf(L.land);
-  const st=parseRound({map:L.recap.map});
+  const st=parseRound(L.recap);
   app.innerHTML=`<div class="play-top">${backBtn('home','Back home')}
     <div class="play-title"><h2>What I learned</h2><div class="pips">${slides.map((_,j)=>`<i class="${j<R.i?'on':j===R.i?'now':''}"></i>`).join('')}</div></div>
     <button class="btn icon-btn" data-act="read" aria-label="Read it again">${ICON.speak}</button></div>
-  <div class="recap-head" style="${landVars(land)}"><span class="disc">${pieceSVG(land.piece==='T'?'P':land.piece,'mine')}</span><span><b>${land.name}</b><small>${esc(L.title)}</small></span></div>
+  <div class="recap-head" style="${landVars(land)}"><span class="disc">${land.id==='school'?landIcon(land):pieceSVG(land.piece==='T'?'P':land.piece,'mine')}</span><span><b>${land.name}</b><small>${esc(L.title)}</small></span></div>
   <div class="board-wrap recap-wrap">${boardMarkup('rboard',land,false)}</div>
   <div class="recap-text" style="${landVars(land)}">${esc(L.recap.text)}</div>
   <div class="row recap-nav"><button class="btn" data-act="prev" ${R.i===0?'disabled':''}>${ICON.back}Back</button><button class="btn go big" data-act="next">${R.i===n-1?'Finish':'Next'}${ICON.play}</button></div>`;
-  const ctx={st,selected:null,showDots:true,pieceEls:{},war:false};
+  const ctx={st,selected:null,showDots:true,pieceEls:{},war:false,noDanger:!!L.recap.noDanger};
   // show the moves of every piece of yours on the demo board, one after another
   drawBoard(ctx,'rboard');
   const mine=st.mine.filter(p=>movesFor(st,p,'mine').length);
@@ -2411,7 +2566,15 @@ const DEMOS={
   'n3.intro.1':{map:[E5,'..p..',E5,'.N...',E5],steps:[['moves',[1,3]],['wait',700],['jump',[1,3],[2,1]],['clear']]},
   'a1.intro.2':{map:['p....','.p...',E5,E5,'R...B'],steps:[['sel',[0,4]],['moves',[0,4]],['wait',700],['move',[0,4],[0,0]],['clear'],['sel',[4,4]],['moves',[4,4]],['wait',700],['move',[4,4],[1,1]],['clear']]},
   'a2.intro.2':{map:[E5,'.p...',E5,'..P..',E5],steps:[['glow',[[2,2]]],['wait',600],['nope',[2,2]],['wait',900],['clear'],['move',[2,3],[2,2]],['wait',300],['move',[1,1],[2,2]],['wait',600],['clear']]},
-  'a3.intro.1':{map:['....*','.*...',E5,'N....','....Q'],steps:[['sel',[4,4]],['wait',300],['move',[4,4],[4,0]],['clear'],['sel',[0,3]],['wait',300],['jump',[0,3],[1,1]],['clear']]}
+  'a3.intro.1':{map:['....*','.*...',E5,'N....','....Q'],steps:[['sel',[4,4]],['wait',300],['move',[4,4],[4,0]],['clear'],['sel',[0,3]],['wait',300],['jump',[0,3],[1,1]],['clear']]},
+  'c1.intro.3':{map:[E5,'2....',E5,'...R.',E5],steps:[['danger'],['wait',600],['moves',[3,3]],['nope',[2,3]],['wait',1100],['clear'],['danger'],['move',[3,3],[3,1]],['wait',500],['clear']]},
+  'c1.intro.4':{map:[E5,'2....',E5,'...R.',E5],steps:[['danger'],['wait',900],['glow',[[3,1],[4,3],[3,4]]],['wait',1400],['clear']]},
+  'c2.intro.2':{map:['..4..',E5,E5,E5,'R....'],steps:[['moves',[0,4],'orth'],['wait',700],['clear'],['move',[0,4],[2,4]],['ring',[2,0]],['wait',1500],['clear']]},
+  'c2.intro.3':{map:['..4..',E5,E5,E5,'..R..'],steps:[['ring',[2,0]],['wait',600],['nope',[2,0]],['wait',1500],['clear']]},
+  'c3.intro.3':{map:['....r',E5,E5,E5,'....K'],steps:[['ring',[4,4]],['danger',[[4,1],[4,2],[4,3]]],['wait',800],['move',[4,4],[3,4]],['wait',800],['clear']]},
+  'c3.intro.4':{map:['....r',E5,E5,'.B...','....K'],steps:[['ring',[4,4]],['danger',[[4,1],[4,2],[4,3]]],['wait',800],['move',[1,3],[4,0]],['wait',800],['clear']]},
+  'c3.intro.5':{map:['....r',E5,'.R...',E5,'....K'],steps:[['ring',[4,4]],['danger',[[4,1],[4,2],[4,3]]],['wait',800],['move',[1,2],[4,2]],['wait',800],['clear']]},
+  'c4.intro.2':{map:['...4.','..ppp',E5,E5,'R....'],steps:[['wait',400],['move',[0,4],[0,0]],['ring',[3,0]],['wait',600],['nope',[2,0]],['nope',[4,0]],['wait',1600],['clear']]}
 };
 const DEMO_T={};
 for(const k in DEMOS){const [id,ph,ix]=k.split('.');const ln=((STORY[id]||{})[ph]||[])[+ix];if(ln) DEMO_T[ln[0]+'|'+ln[1]]=DEMOS[k];}
@@ -2429,20 +2592,20 @@ function runDemo(el,d){
   let P=[];
   const place=(o)=>{o.el.style.left=(o.x*100/cols)+'%';o.el.style.top=(o.y*100/rows)+'%';};
   const reset=()=>{
-    el.querySelectorAll('.dp,.ddot,.dcap,.dlbl,.dnope').forEach(n=>n.remove());el.querySelectorAll('.dsq').forEach(s=>s.classList.remove('danger','glow'));
+    el.querySelectorAll('.dp,.ddot,.dcap,.dlbl,.dnope').forEach(n=>n.remove());el.querySelectorAll('.dsq').forEach(s=>s.classList.remove('danger','glow','chk'));
     const st=parseRound({map:d.map});P=[];
     const add=(o,side,html)=>{const e=document.createElement('div');e.className='dp';e.style.width=(100/cols)+'%';e.style.height=(100/rows)+'%';e.innerHTML=html;el.appendChild(e);
       const p=Object.assign({},o,{side,el:e});place(p);P.push(p);};
     st.mine.forEach(o=>add(o,'mine',pieceSVG(o.t,'mine')));
-    st.foes.forEach(o=>{add(o,o.guard?'guard':'foe',pieceSVG(o.t,'foe'));if(o.guard) P[P.length-1].el.classList.add('guardp');});
+    st.foes.forEach(o=>{add(o,o.guard?'guard':'foe',pieceSVG(o.t,'foe'));if(o.guard&&!o.royal) P[P.length-1].el.classList.add('guardp');});
     st.targets.forEach(o=>add(o,'target',o.kind==='star'?TARGET_STAR:TARGET_CROWN));
     [...st.rocks].forEach(k=>{const [x,y]=k.split(',').map(Number);add({x,y,t:'#'},'rock',ROCK);});
   };
   const curMap=()=>{const g=Array.from({length:rows},()=>Array(cols).fill('.'));
-    for(const p of P){if(p.side==='mine') g[p.y][p.x]=p.t;else if(p.side==='foe') g[p.y][p.x]=p.t.toLowerCase();else if(p.side==='guard') g[p.y][p.x]={R:'1',B:'2',Q:'3'}[p.t];else if(p.side==='rock') g[p.y][p.x]='#';else if(p.side==='target'&&g[p.y][p.x]==='.') g[p.y][p.x]=p.kind==='crown'?'C':'*';}
+    for(const p of P){if(p.side==='mine') g[p.y][p.x]=p.t;else if(p.side==='foe') g[p.y][p.x]=p.t.toLowerCase();else if(p.side==='guard') g[p.y][p.x]={R:'1',B:'2',Q:'3',K:'4'}[p.t];else if(p.side==='rock') g[p.y][p.x]='#';else if(p.side==='target'&&g[p.y][p.x]==='.') g[p.y][p.x]=p.kind==='crown'?'C':'*';}
     return g.map(r=>r.join(''));};
   const at=(x,y,pred)=>P.find(p=>p.x===x&&p.y===y&&(!pred||pred(p)));
-  const clear=()=>{el.querySelectorAll('.ddot,.dcap,.dlbl,.dnope').forEach(n=>n.remove());el.querySelectorAll('.dsq').forEach(s=>s.classList.remove('danger','glow'));P.forEach(p=>p.el.classList.remove('sel'));};
+  const clear=()=>{el.querySelectorAll('.ddot,.dcap,.dlbl,.dnope').forEach(n=>n.remove());el.querySelectorAll('.dsq').forEach(s=>s.classList.remove('danger','glow','chk'));P.forEach(p=>p.el.classList.remove('sel'));};
   const mark=(x,y,cls,html)=>{const s=sq(x,y);if(!s) return;const m=document.createElement('div');m.className=cls;if(html) m.innerHTML=html;s.appendChild(m);};
   const STEP={
     moves:([x,y],f)=>{const st=parseRound({map:curMap()});const p=st.mine.find(q=>q.x===x&&q.y===y);if(!p) return 0;
@@ -2458,7 +2621,8 @@ function runDemo(el,d){
     label:([x,y],t)=>{mark(x,y,'dlbl',esc(t));return 350;},
     glow:(sqs)=>{if(sqs==='color'){const p=P.find(q=>q.side==='mine');el.querySelectorAll('.dsq').forEach(s=>{if((+s.dataset.x+ +s.dataset.y)%2===(p.x+p.y)%2) s.classList.add('glow');});}
       else sqs.forEach(([x,y])=>{const s=sq(x,y);if(s) s.classList.add('glow');});return 500;},
-    danger:()=>{const st=parseRound({map:curMap()});attacked(st).forEach(k=>{const [x,y]=k.split(',').map(Number);const s=sq(x,y);if(s) s.classList.add('danger');});return 600;},
+    ring:([x,y])=>{const s=sq(x,y);if(s) s.classList.add('chk');return 600;},
+    danger:(list)=>{const st=parseRound({map:curMap()});(list?list.map(([x,y])=>x+','+y):attacked(st)).forEach(k=>{const [x,y]=k.split(',').map(Number);const s=sq(x,y);if(s) s.classList.add('danger');});return 600;},
     sel:([x,y])=>{const p=at(x,y,q=>q.side==='mine');if(p) p.el.classList.add('sel');return 500;},
     promote:([x,y],t)=>{const p=at(x,y,q=>q.side==='mine');if(!p) return 0;p.el.classList.add('morph');setTimeout(()=>{if(!alive()) return;p.t=t;p.el.innerHTML=pieceSVG(t,'mine');SET().sound&&sfx.star();},320);return 1100;},
     clear:()=>{clear();return 250;},
@@ -2584,8 +2748,9 @@ function renderLesson(){if(SC) return renderScene();if(G.phase==='play'||G.phase
 function startRound(){
   const warm=G.phase==='warm'&&G.wu;
   const Rd=warm?G.wu.round:G.L.rounds[G.r];
-  Object.assign(G,{st:parseRound(Rd),round:Rd,moves:0,hints:0,hint:null,last:null,busy:false,wrongDots:false,stuck:false,tip:Rd.tip,war:false,pieceEls:{}});
-  G.par=solve(G.st).par;
+  Object.assign(G,{st:parseRound(Rd),round:Rd,moves:0,hints:0,hint:null,last:null,busy:false,wrongDots:false,stuck:false,tip:Rd.tip,war:false,pieceEls:{},
+    goal:Rd.goal||null,tries:0,glow:null,rtok:(G.rtok||0)+1,noDanger:Rd.goal==='check'||Rd.goal==='mate',hideDanger:!!Rd.hideDanger});
+  G.par=G.goal?1:solve(G.st).par;
   G.selected=G.st.mine.length===1?G.st.mine[0].id:null;
   G.lastPuzzle=!warm&&G.lastStop&&G.L.rounds.length>1&&G.r===G.L.rounds.length-1;
   renderPlay();if(!Rd.quiet) speak(G.lastPuzzle?[['N',NIGHT.lastPuzzle],[G.guide,Rd.tip]]:[[G.guide,Rd.tip]]);
@@ -2638,15 +2803,16 @@ function onSquare(x,y,b){
   const p=G.st.mine.find(q=>q.id===G.selected);
   const mv=movesFor(G.st,p,'mine').find(m=>m.x===x&&m.y===y);
   if(!mv){
-    if(o&&o.k==='guard') return wrongTap(b,PHR.guard);
-    if(p.t==='K'&&G.st.foes.some(f=>f.guard)&&attacked(G.st,p.id).has(x+','+y)&&Math.max(Math.abs(p.x-x),Math.abs(p.y-y))===1) return wrongTap(b,PHR.ouch);
+    if(o&&o.k==='guard') return wrongTap(b,o.p.royal?PHR.noTagKing:PHR.guard);
+    if(p.t==='K'&&(G.st.watch||G.st.foes.some(f=>f.guard))&&attacked(G.st,p.id).has(x+','+y)&&Math.max(Math.abs(p.x-x),Math.abs(p.y-y))===1) return wrongTap(b,PHR.ouch);
+    if(G.st.safe&&movesFor(G.st,p,'mine',true).some(m=>m.x===x&&m.y===y)) return wrongTap(b,PHR.unsafe);
     if(p.t==='P'&&x===p.x&&y<p.y&&o&&o.k==='foe') return wrongTap(b,PHR.pawnStraight);
     return wrongTap(b,PHR.cant[p.t]);
   }
   doMove(p,mv);
 }
 function doMove(p,mv){
-  const from=[p.x,p.y];
+  const from=[p.x,p.y], before=G.st;
   const res=applyMove(G.st,p.id,mv,'mine');
   G.st=res.st;G.moves++;G.hint=null;G.last=[from,[mv.x,mv.y]];
   const ev=res.ev;
@@ -2654,6 +2820,7 @@ function doMove(p,mv){
   if(G.st.mine.length===1) G.selected=G.st.mine[0].id;
   if(G.war) return afterWarMove(p,mv,ev);
   redraw();
+  if(G.goal) return goalCheck(before,p.id);
   if(isDoneSt(G.st)){
     G.busy=true;
     if(ev.promoted){G.tip=PHR.promoted;const b=document.getElementById('bubble');if(b) b.textContent=PHR.promoted;sayThen([[G.guide,PHR.promoted]],roundComplete,1600);}
@@ -2666,19 +2833,40 @@ function doMove(p,mv){
     const rb=app.querySelector('[data-act="restart"]');if(rb) rb.classList.add('callout');}
 }
 const isDoneSt=st=>st.targets.length===0&&!st.foes.some(f=>!f.guard);
+// Mo's Chess School: every round is one move. A wrong move slides back with a short reason.
+function goalCheck(before,pid){
+  G.busy=true;
+  if(goalMet(G.st,G.goal)){setTimeout(roundComplete,650);return;}
+  G.tries++;sfx.wrong();
+  let msg=PHR.stillDanger;
+  if(G.goal==='check') msg=PHR.notCheck;
+  else if(G.goal==='escape') msg=PHR.stillCheck;
+  else if(G.goal==='mate'){
+    if(inCheckRoyal(G.st)){msg=PHR.notMate;G.glow=royalEscapes(G.st).filter(e=>e.king).map(e=>[e.mv.x,e.mv.y]);}
+    else msg=PHR.notCheck;
+  }
+  bubble(msg,true);redraw();
+  const g=G, tok=G.rtok;
+  setTimeout(()=>{if(G!==g||G.rtok!==tok) return;G.st=before;G.last=null;G.glow=null;G.hint=null;G.wrongDots=true;G.busy=false;
+    G.selected=before.mine.some(q=>q.id===pid)?pid:G.selected;redraw();},2600);
+}
 function giveHint(){
   if(!G||G.busy||G.stuck) return;
-  const s=solve(G.st);if(!s.path.length) return;
-  const f=s.path[0], p=G.st.mine.find(q=>q.id===f.pid);
+  let f;
+  if(G.goal){f=goalMove(G.st,G.goal);if(!f) return;}
+  else{const s=solve(G.st);if(!s.path.length) return;f=s.path[0];}
+  const p=G.st.mine.find(q=>q.id===f.pid);
   G.hints++;if(G.phase==='warm'&&G.wu) G.wu.list[G.wu.i].hints++;G.selected=f.pid;G.wrongDots=true;G.hint={x:f.mv.x,y:f.mv.y,px:p.x,py:p.y};
   sfx.tap();bubble(PHR.hint[p.t],true);redraw();
 }
-function roundScore(){const extra=G.moves-G.par;let s=extra<=0?3:extra<=2?2:1;if(G.hints>0) s=Math.min(s,2);return s;}
+function roundScore(){
+  if(G.goal){let s=G.tries===0?3:G.tries<=2?2:1;if(G.hints>0) s=Math.min(s,2);return s;}
+  const extra=G.moves-G.par;let s=extra<=0?3:extra<=2?2:1;if(G.hints>0) s=Math.min(s,2);return s;}
 function showToast(n){const t=document.createElement('div');t.className='toast';t.innerHTML=[1,2,3].map(i=>starSVG(i<=n)).join('');document.body.appendChild(t);setTimeout(()=>t.remove(),1300);}
 function roundComplete(){
   if(G.phase==='warm'&&G.wu) return warmRoundDone();
   const sc=roundScore();G.scores.push(sc);sfx.win();showToast(sc);
-  const msg=sc===3?(G.moves<=G.par?PHR.perfect:PHR.great):sc===2?PHR.did:PHR.shorter;
+  const msg=G.goal?PHR.goalDone[G.goal]:sc===3?(G.moves<=G.par?PHR.perfect:PHR.great):sc===2?PHR.did:PHR.shorter;
   bubble(msg,false);
   const g=G;
   sayThen([[G.guide,msg]],()=>{if(G!==g) return;
@@ -2756,7 +2944,8 @@ function completeModal(stars,why,landFinished,newItems,land,nx,day){
   if(stars===3&&!day.bedtime) confetti();
   const praise=stars===3?'Amazing!':stars===2?'Great job!':'You did it!';
   let extra='';
-  if(landFinished&&G.L.land!=='arena') extra+=`<div class="unlock"><svg viewBox="0 0 100 100" style="background:${land.color};border-radius:50%">${pieceSVG(land.piece,'mine').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>You learned the ${NAMES[land.piece]}! A new medal is on your shelf.</span></div>`;
+  if(landFinished&&land.learn) extra+=`<div class="unlock"><svg viewBox="0 0 100 100" style="background:${land.color};border-radius:50%">${landIcon(land).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>You learned ${esc(land.learn)}!</span></div>`;
+  if(landFinished&&isPieceLand(land)) extra+=`<div class="unlock"><svg viewBox="0 0 100 100" style="background:${land.color};border-radius:50%">${pieceSVG(land.piece,'mine').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>You learned the ${NAMES[land.piece]}! A new medal is on your shelf.</span></div>`;
   for(const u of newItems) extra+=`<div class="unlock">${avatarSVG(Object.assign({},S.avatar,u.kind==='hat'?{hat:u.id}:u.kind==='held'?{held:u.id}:u.kind==='top'?{top:u.id}:{cape:true}),{label:u.label})}<span>New! You unlocked ${u.label}. Go to Dress up to wear it.</span></div>`;
   let btns, dayLine=null;
   if(day.bedtime){
@@ -2774,7 +2963,7 @@ function completeModal(stars,why,landFinished,newItems,land,nx,day){
     ${dayLine?`<p style="font-size:17px;color:var(--soft)">${esc(dayLine)}</p>`:''}
     <div class="row" style="justify-content:center">${btns}</div>`,
     {next:()=>startLesson(nx.id),map:()=>{G=null;go('map');},home:()=>{G=null;go('home');},night:()=>goodnight()});
-  speak([PHR.stars[stars],landFinished&&G.L.land!=='arena'?PHR.newMedal:null,newItems.length?PHR.unlockNew:null,dayLine]);
+  speak([PHR.stars[stars],landFinished&&isPieceLand(land)?PHR.newMedal:null,newItems.length?PHR.unlockNew:null,dayLine]);
 }
 
 /* ---------- Goodnight: a quiet, predictable ending to the day ---------- */
@@ -2811,7 +3000,7 @@ function treeHTML(){
     const ls=LESSONS.filter(x=>x.land===l.id), d=ls.filter(x=>lessonDone(x.id)).length, open=isOpen(ls[0].id);
     const here=ls.some(x=>x.id===cur);
     h+=`<li class="t-land ${open?'':'locked'} ${here?'here':''} ${d===ls.length?'complete':''}" style="${landVars(l)}">
-      <div class="t-land-h"><span class="t-ico">${open?pieceSVG(l.piece,'mine'):ICON.lock}</span><span class="t-name">${l.name}</span><small>${d}/${ls.length}</small></div>`;
+      <div class="t-land-h"><span class="t-ico">${open?landIcon(l):ICON.lock}</span><span class="t-name">${l.name}</span><small>${d}/${ls.length}</small></div>`;
     if(open){
       h+=`<ol class="t-les">`+ls.map((x,i)=>{
         const st=S.lessons[x.id]||{}, done=lessonDone(x.id), op=isOpen(x.id), isCur=x.id===cur;
@@ -2900,14 +3089,14 @@ function renderSoFar(){
         if(lastLand!=='start') body+='</section>';
         if(it.land===null) body+=`<section class="chap night-chap"><h3><span class="ch-ico night">${starSVG(true)}</span>The great sneeze</h3>`;
         else{const l=landOf(it.land), g=SPEAKERS[LAND_GUIDE[it.land]];
-          body+=`<section class="chap" style="${landVars(l)}"><h3><span class="ch-ico">${it.land==='arena'?MO_SVG:pieceSVG(g.piece,'mine')}</span>${l.name}</h3>`;}
+          body+=`<section class="chap" style="${landVars(l)}"><h3><span class="ch-ico">${it.land==='arena'||it.land==='school'?MO_SVG:pieceSVG(g.piece,'mine')}</span>${l.name}</h3>`;}
         lastLand=it.land;
       }
       body+=`<p class="para" data-k="${it.k}">${esc(it.text)}</p>`;
     }
     body+='</section>';
     body+= nx?`<div class="next-card" style="${landVars(landOf(nx.land))}"><div><small>What happens next?</small><b>${landOf(nx.land).name}: ${esc(nx.title)}</b></div><button class="btn go big" data-act="play">${ICON.play}Let's find out!</button></div>`
-             :`<div class="next-card" style="${landVars(LANDS[6])}"><div><small>The end</small><b>You brought every star home!</b></div></div>`;
+             :`<div class="next-card" style="${landVars(LANDS[LANDS.length-1])}"><div><small>The end</small><b>You brought every star home!</b></div></div>`;
   }
   app.innerHTML=`<header class="topbar">${backBtn('home','Back home')}<h1 style="font-size:24px">Our story so far</h1>
     ${items.length?`<button class="btn calm" data-act="read" id="readBtn">${RS.playing?ICON.close+'Stop':ICON.speak+'Read to me'}</button>`:'<span></span>'}</header>
