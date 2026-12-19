@@ -1,0 +1,21 @@
+Little Kingdom Chess v1.6: "Jump anywhere" on the Grown-ups screen
+==================================================================
+
+This kit turns your voiced v1.5 game into v1.6. It only changes the game's
+code, so all the recorded voices (including the 78 Mo's Chess School lines)
+stay in the file. There are no new lines to record.
+
+Steps:
+1. Put make-v1.6.py and update-to-v1.6.bat in your LKC-voices folder
+   (next to run-me.bat).
+2. Double-click update-to-v1.6.bat.
+
+It updates every v1.5 Little-Kingdom-Chess.html it finds in LKC-voices,
+in LKC-voices\game, and in the folder above LKC-voices (the Desktop).
+For each one it keeps the old file as Little-Kingdom-Chess-v1.5.html in the
+same folder, and adds a v1.6 entry to CHANGELOG.txt if that folder has one.
+If anything doesn't match, it stops and changes nothing.
+Running it twice is safe.
+
+Check it worked: open the game, hold the Grown-ups button, and look for the
+"Jump anywhere" panel. The bottom of that screen says v1.6.
