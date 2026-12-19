@@ -4,7 +4,40 @@ The game you play is always Desktop\Little-Kingdom-Chess.html (the newest versio
 Every older version is kept in this folder, named by its version number.
 The version number also shows at the bottom of the Grown-ups screen.
 
-v1.4  (Nov 1, 2026)  <- current, on the Desktop
+v1.6  (Dec 19, 2026)  <- current
+  - Grown-ups screen: new "Jump anywhere" panel. Open any part of the game,
+    even lessons that are still locked: the opening story, any lesson from its
+    opening scene (Story), any single puzzle (1, 2, 3...), the Pawn Race and
+    Big Pawn Battle games, and each lesson's closing scene (Ending).
+  - Jumps are grown-up practice: they don't change her stars, unlocked lessons,
+    today's adventures, warm-up schedule or minutes played. No warm-ups play
+    and a jump never ends in the goodnight. A small "Grown-up practice" tag
+    shows while a jump is running, and leaving it returns to Grown-ups.
+  - Optional switch "Save stars from jumps to her progress" (off by default).
+  - No new spoken lines; every recorded voice is unchanged.
+
+v1.5  (Dec 16, 2026)
+  - New chapter after the Champion Arena: Mo's Chess School. Mo sends a letter
+    asking to learn real chess, and King Kofi teaches four lessons:
+      1. Is it safe? (never stop where a purple piece is watching)
+      2. Check! (a piece looking right at Mo's king; kings are never tagged)
+      3. Out of check (step away, tag the attacker, or block the line)
+      4. Checkmate (check with no way out, in one move)
+  - Check and checkmate puzzles ask for one move. A wrong move gets a short
+    reason from King Kofi and slides back, so she can try again. Fewer tries
+    earn more stars. On a near-miss checkmate, the square where Mo's king can
+    still escape glows.
+  - A red ring shows a king that is in check. Mo's king is never tagged.
+  - New story scenes with small boards that act out each idea, a calm ending
+    (Mo hangs a thank-you star over his tower and the kingdom sleeps), new
+    goodnight previews and off-screen jobs, story-so-far pages, warm-up visits
+    and recap slides for the new lessons.
+  - Grown-ups screen updated (check and checkmate are no longer "left out").
+  - 78 new spoken lines play in the device's built-in voice until they are
+    recorded (list: voice-tools/v1.5-new-lines.txt).
+  - Earlier lessons, saves and voices are unchanged.
+
+v1.4  (Nov 1, 2026)
   - iPhone and iPad fixes: the recorded voices now keep playing line after line
     on Safari (it only lets sound start from a tap, so the game "unlocks" one
     audio player on the first tap and reuses it for every line).
