@@ -134,7 +134,8 @@ function practiceComplete(stars,why){
 /* ---------- Goodnight: a quiet, predictable ending to the day ---------- */"""
 edit("/* ---------- Goodnight: a quiet, predictable ending to the day ---------- */", JS)
 
-CSS = """#practiceTag{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);z-index:70;background:#2B3470;color:#fff;font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;opacity:.92}
+CSS = """#practiceTag{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:70;background:#2B3470;color:#fff;font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;opacity:.92}
+@media (min-width:1000px){body.has-side #practiceTag{bottom:14px;right:16px}}
 .jland{border:2px solid var(--line);border-left:8px solid var(--land);border-radius:16px;margin-top:10px;overflow:hidden}
 .jland>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:18px;list-style:none}
 .jland>summary::-webkit-details-marker{display:none}
