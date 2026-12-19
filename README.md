@@ -8,8 +8,7 @@ routine.
 **Play it:** https://drvisar.github.io/LKC/
 
 The whole game is one HTML file with its fonts and recorded voices built in, so
-it works offline once loaded. (In this web copy, the newest Mo's Chess School
-lines still play in the device's built-in voice.) On an iPhone or iPad, open the link in Safari,
+it works offline once loaded. On an iPhone or iPad, open the link in Safari,
 tap Share, then **Add to Home Screen** to get its own icon.
 
 ## Files
