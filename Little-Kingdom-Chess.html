@@ -234,6 +234,10 @@ button:focus-visible,input:focus-visible,.sq:focus-visible{outline:3px solid var
 .toast svg{width:30px;height:30px}
 
 /* Avatar studio */
+.opt .nw{position:absolute;inset:6px auto auto 6px;background:var(--sun,#FFC23D);color:#2A1B14;border-radius:999px;padding:1px 7px;font-size:12px;font-weight:800}
+.tab{position:relative}.tab .tdot{position:absolute;top:4px;right:6px;width:9px;height:9px;border-radius:50%;background:#FF5D8F}
+.btn .count.new{background:#FF5D8F;color:#fff}
+.today.free .lbl{color:var(--calm,#5B6EE1)}
 .studio{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:18px;align-items:start}
 @media (max-width:600px){.studio{grid-template-columns:1fr}}
 .studio-preview{background:var(--paper);border-radius:28px;padding:14px;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2}
@@ -644,7 +648,7 @@ body.has-side #app{padding-bottom:110px}
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script>
 /*ENGINE START*/
-const APP_VERSION='1.6';
+const APP_VERSION='1.7';
 const LANDS = [
   {id:'pawn',   name:'Pawn Village',   piece:'P', guide:'Penny the Pawn',   color:'#7DB57F', deep:'#4E8A55'},
   {id:'rook',   name:'Rook Tower',     piece:'R', guide:'Rocky the Rook',   color:'#7397CC', deep:'#4A6EA6'},
@@ -1599,20 +1603,28 @@ const SKINS=['#FCE3D0','#F3C9A2','#DDA474','#B77B4F','#8A573A','#5C3A26'];
 const HAIR_COLORS=['#2A1B14','#5B3A24','#A3622E','#E4B95C','#C9483A','#7B5CC6','#3C8FD4','#E77FB0','#D9D2C5','#2BA36B'];
 const OUTFITS=['#FF7A59','#FFB938','#58B368','#3C8FD4','#7B5CC6','#E2559B','#2BB3B1','#F4F4F4','#24345E','#3A3A44','#8B5A2B','#D2344F'];
 const PANTS=['#2F4A7A','#3A3A44','#7A5230','#5E7F3B','#C9B48A','#E2559B','#7B5CC6','#F4F4F4'];
-const CAPES=['#D2344F','#3C5FD1','#2BA36B','#8E4FD0','#F0A21C'];
+const CAPES=['#D2344F','#3C5FD1','#2BA36B','#8E4FD0','#F0A21C','rainbow'];
 const HAIR_STYLES=[{id:'buzz',label:'Buzz cut'},{id:'short',label:'Short'},{id:'side',label:'Side swoop'},{id:'spiky',label:'Spiky'},{id:'curly',label:'Curly'},{id:'afro',label:'Afro'},{id:'ponytail',label:'Ponytail'},{id:'bob',label:'Bob'},{id:'long',label:'Long'},{id:'pigtails',label:'Pigtails'},{id:'bun',label:'Bun'},{id:'braids',label:'Braids'}];
 const EYES=[{id:'dots',label:'Dot eyes'},{id:'sparkle',label:'Sparkly eyes'},{id:'big',label:'Big eyes'},{id:'happy',label:'Happy eyes'},{id:'wink',label:'Wink'}];
 const BROWS=[{id:'none',label:'No eyebrows'},{id:'soft',label:'Thin eyebrows'},{id:'bold',label:'Bold eyebrows'}];
 const MOUTHS=[{id:'smile',label:'Smile'},{id:'grin',label:'Big grin'},{id:'open',label:'Laugh'},{id:'smirk',label:'Silly smile'},{id:'tongue',label:'Tongue out'}];
 const FRECKLES=[{id:'false',label:'No freckles'},{id:'true',label:'Freckles'}];
-const GLASSES=[{id:'none',label:'No glasses'},{id:'round',label:'Round glasses'},{id:'square',label:'Square glasses'},{id:'sun',label:'Sunglasses'}];
-const TOPS=[{id:'tee',label:'T-shirt'},{id:'hoodie',label:'Hoodie'},{id:'jersey',label:'Sports jersey'},{id:'overalls',label:'Overalls'},{id:'tunic',label:'Hero tunic'},{id:'dress',label:'Dress'},{id:'armor',label:'Knight armor',need:21}];
+const GLASSES=[{id:'none',label:'No glasses'},{id:'round',label:'Round glasses'},{id:'square',label:'Square glasses'},{id:'sun',label:'Sunglasses'},{id:'heart',label:'Heart glasses',v:17},{id:'star',label:'Star glasses',need:54,v:17}];
+const TOPS=[{id:'tee',label:'T-shirt'},{id:'hoodie',label:'Hoodie'},{id:'jersey',label:'Sports jersey'},{id:'overalls',label:'Overalls'},{id:'tunic',label:'Hero tunic'},{id:'dress',label:'Dress'},{id:'pjs',label:'Pajamas',v:17},{id:'armor',label:'Knight armor',need:21}];
 const TOPS_WITH_PANTS=['tee','hoodie','jersey','overalls','armor'];
-const HATS=[{id:'none',label:'None'},{id:'cap',label:'Baseball cap'},{id:'beanie',label:'Beanie'},{id:'headband',label:'Headband'},{id:'bandana',label:'Bandana'},{id:'bow',label:'Bow'},{id:'flower',label:'Flower'},{id:'crown',label:'Crown',need:6},{id:'helmet',label:'Knight helmet',need:18},{id:'wizard',label:'Wizard hat',need:24},{id:'pirate',label:'Pirate hat',need:30},{id:'tiara',label:'Tiara',need:30}];
-const HATS_WITH_COLOR=['cap','beanie','headband','bandana'];
-const HELD=[{id:'none',label:'Nothing'},{id:'buddy',label:'Pawn buddy'},{id:'ball',label:'Soccer ball'},{id:'wand',label:'Star wand',need:36},{id:'sword',label:'Sword',need:36},{id:'shield',label:'Shield',need:45}];
+const HATS=[{id:'none',label:'None'},{id:'cap',label:'Baseball cap'},{id:'beanie',label:'Beanie'},{id:'headband',label:'Headband'},{id:'bandana',label:'Bandana'},{id:'bow',label:'Bow'},{id:'flower',label:'Flower'},{id:'bunny',label:'Bunny ears',v:17},{id:'cat',label:'Cat ears',v:17},{id:'crown',label:'Crown',need:6},{id:'helmet',label:'Knight helmet',need:18},{id:'wizard',label:'Wizard hat',need:24},{id:'pirate',label:'Pirate hat',need:30},{id:'tiara',label:'Tiara',need:30},{id:'horn',label:'Unicorn horn',need:39,v:17},{id:'gold',label:'Golden crown',need:75,v:17}];
+const HATS_WITH_COLOR=['cap','beanie','headband','bandana','cat'];
+const HELD=[{id:'none',label:'Nothing'},{id:'buddy',label:'Pawn buddy'},{id:'ball',label:'Soccer ball'},{id:'balloon',label:'Balloon',v:17},{id:'teddy',label:'Teddy bear',v:17},{id:'wand',label:'Star wand',need:36},{id:'sword',label:'Sword',need:36},{id:'shield',label:'Shield',need:45},{id:'book',label:'Magic book',need:60,v:17},{id:'lantern',label:'Lantern',need:62,v:17}];
 const CAPE_NEED=12;
-const UNLOCKABLES=[{kind:'hat',id:'crown',label:'a Crown',need:6},{kind:'cape',id:'cape',label:'a Hero Cape',need:12},{kind:'hat',id:'helmet',label:'a Knight Helmet',need:18},{kind:'top',id:'armor',label:'Knight Armor',need:21},{kind:'hat',id:'wizard',label:'a Wizard Hat',need:24},{kind:'hat',id:'pirate',label:'a Pirate Hat',need:30},{kind:'hat',id:'tiara',label:'a Tiara',need:30},{kind:'held',id:'wand',label:'a Star Wand',need:36},{kind:'held',id:'sword',label:'a Sword',need:36},{kind:'held',id:'shield',label:'a Shield',need:45}];
+const CAPE_NEEDS=[12,12,12,12,12,68];
+/* v1.7: costumes, pets and wings. Fixed star totals, like every other reward. */
+const COSTUMES=[{id:'none',label:'No costume'},{id:'dino',label:'Dinosaur suit',need:9,v:17},{id:'unicorn',label:'Unicorn suit',need:15,v:17},{id:'dragon',label:'Dragon suit',need:57,v:17},{id:'lion',label:'Lion suit',need:72,v:17}];
+const PETS=[{id:'none',label:'No pet'},{id:'puppy',label:'Puppy',v:17},{id:'kitten',label:'Kitten',v:17},{id:'bunny',label:'Bunny',need:3,v:17},{id:'dino',label:'Baby dino',need:27,v:17},{id:'unicorn',label:'Unicorn',need:33,v:17},{id:'owl',label:'Owl',need:48,v:17},{id:'panda',label:'Panda',need:64,v:17},{id:'dragon',label:'Baby dragon',need:70,v:17},{id:'star',label:'Star unicorn',need:78,v:17}];
+const WINGS=[{id:'none',label:'No wings'},{id:'butterfly',label:'Butterfly wings',need:42,v:17},{id:'fairy',label:'Fairy wings',need:51,v:17},{id:'dragon',label:'Dragon wings',need:66,v:17}];
+const UNLOCKABLES=[{kind:'pet',id:'bunny',label:'a Bunny friend',need:3},{kind:'hat',id:'crown',label:'a Crown',need:6},{kind:'costume',id:'dino',label:'a Dinosaur suit',need:9},{kind:'cape',id:'cape',label:'a Hero Cape',need:12},{kind:'costume',id:'unicorn',label:'a Unicorn suit',need:15},{kind:'hat',id:'helmet',label:'a Knight Helmet',need:18},{kind:'top',id:'armor',label:'Knight Armor',need:21},{kind:'hat',id:'wizard',label:'a Wizard Hat',need:24},
+  {kind:'pet',id:'dino',label:'a Baby dino friend',need:27},{kind:'hat',id:'pirate',label:'a Pirate Hat',need:30},{kind:'hat',id:'tiara',label:'a Tiara',need:30},{kind:'pet',id:'unicorn',label:'a Unicorn friend',need:33},{kind:'held',id:'wand',label:'a Star Wand',need:36},{kind:'held',id:'sword',label:'a Sword',need:36},{kind:'hat',id:'horn',label:'a Unicorn horn',need:39},{kind:'wings',id:'butterfly',label:'Butterfly wings',need:42},{kind:'held',id:'shield',label:'a Shield',need:45},
+  {kind:'pet',id:'owl',label:'an Owl friend',need:48},{kind:'wings',id:'fairy',label:'Fairy wings',need:51},{kind:'glasses',id:'star',label:'Star glasses',need:54},{kind:'costume',id:'dragon',label:'a Dragon suit',need:57},{kind:'held',id:'book',label:'a Magic book',need:60},{kind:'held',id:'lantern',label:'a Lantern',need:62},{kind:'pet',id:'panda',label:'a Panda friend',need:64},{kind:'wings',id:'dragon',label:'Dragon wings',need:66},
+  {kind:'cape',id:'rainbow',label:'a Rainbow cape',need:68},{kind:'pet',id:'dragon',label:'a Baby dragon friend',need:70},{kind:'costume',id:'lion',label:'a Lion suit',need:72},{kind:'hat',id:'gold',label:'a Golden crown',need:75},{kind:'pet',id:'star',label:'the Star unicorn',need:78}];
 /* Ready-made looks (only free items, so every child can use them from day one). Skin is never changed by a look. */
 const LOOKS=[
   {label:'Sporty',a:{hairStyle:'spiky',hairColor:1,top:'jersey',outfit:3,pants:1,hat:'cap',hatColor:11,held:'ball',eyes:'sparkle',brows:'soft',mouth:'grin'}},
@@ -1626,9 +1638,11 @@ const LOOKS=[
   {label:'Bookworm',a:{hairStyle:'braids',hairColor:0,top:'overalls',outfit:0,pants:0,glasses:'square',hatColor:1}},
   {label:'Buddy',a:{hairStyle:'buzz',hairColor:0,top:'tee',outfit:8,pants:4,held:'buddy',brows:'soft'}},
   {label:'Party',a:{hairStyle:'bun',hairColor:1,top:'dress',outfit:4,hat:'bow',hatColor:5,eyes:'big',mouth:'open'}},
+  {label:'Sleepy',a:{hairStyle:'curly',hairColor:1,top:'pjs',outfit:3,eyes:'happy',mouth:'smile',held:'teddy'}},
+  {label:'Bunny',a:{hairStyle:'bob',hairColor:2,top:'dress',outfit:7,hat:'bunny',held:'balloon',eyes:'sparkle',mouth:'grin',glasses:'heart'}},
   {label:'Skater',a:{hairStyle:'long',hairColor:3,top:'tee',outfit:11,pants:1,hat:'beanie',hatColor:9,brows:'soft',mouth:'smirk'}}
 ];
-const LOOK_BASE={eyes:'dots',brows:'none',mouth:'smile',freckles:false,glasses:'none',hat:'none',held:'none',pants:0,hatColor:3};
+const LOOK_BASE={costume:'none',back:'none',eyes:'dots',brows:'none',mouth:'smile',freckles:false,glasses:'none',hat:'none',held:'none',pants:0,hatColor:3};
 
 function normAvatar(a){
   a=Object.assign({},a||{});
@@ -1642,6 +1656,7 @@ function normAvatar(a){
   a.brows=id(a.brows,BROWS,'none');a.mouth=id(a.mouth,MOUTHS,'smile');
   a.glasses=a.glasses===true?'round':id(a.glasses,GLASSES,'none');
   a.top=id(a.top,TOPS,'tunic');a.hat=id(a.hat,HATS,'none');a.held=id(a.held,HELD,'none');
+  a.costume=id(a.costume,COSTUMES,'none');a.pet=id(a.pet,PETS,'none');a.back=id(a.back,WINGS,'none');
   a.cape=!!a.cape;a.freckles=a.freckles===true||a.freckles==='true';
   return a;
 }
@@ -1656,7 +1671,10 @@ function randomAvatar(base,canUse){
     glasses:Math.random()<.25?r(ids(GLASSES).filter(g=>g!=='none')):'none',
     top:r(ids(TOPS)),outfit:n(OUTFITS),pants:n(PANTS),
     hat:Math.random()<.5?'none':r(hats),hatColor:n(OUTFITS),
-    held:Math.random()<.5?'none':r(held)
+    held:Math.random()<.5?'none':r(held),
+    pet:Math.random()<.45?r(ids(PETS).filter(p=>p!=='none')):'none',
+    back:Math.random()<.2?r(ids(WINGS).filter(p=>p!=='none').concat(['none'])):'none',
+    costume:Math.random()<.15?r(ids(COSTUMES).filter(p=>p!=='none').concat(['none'])):'none'
   }));
 }
 
@@ -1738,20 +1756,163 @@ function avatarSVG(a0,opts){
   if(a.held==='buddy') held=`<g transform="translate(2 104) scale(.36)">${strip(pieceSVG('P','mine'))}</g>`;
   if(a.held==='ball') held=`<g transform="translate(104 131)"><circle r="11" fill="#fff" stroke="#2A2F3A" stroke-width="2"/><polygon points="0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4" fill="#2A2F3A"/><path d="M0 -4.5 V-10.5 M4.3 -1.4 L10 -3.3 M2.6 3.6 L6.2 8.5 M-2.6 3.6 L-6.2 8.5 M-4.3 -1.4 L-10 -3.3" stroke="#2A2F3A" stroke-width="1.6"/></g>`;
   if(a.held==='sword') held=`<path d="M99 127 L113 93" stroke="#DDE6F2" stroke-width="5.5" stroke-linecap="round"/><path d="M101 122 L112 95" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M92.6 124.3 L105.4 129.7" stroke="#B57F00" stroke-width="4.5" stroke-linecap="round"/><path d="M93 136 L99 127" stroke="#7A5230" stroke-width="5" stroke-linecap="round"/>`;
+  /* ---- v1.7 additions: pajamas, new hats, glasses, things to hold, wings, costumes, pets ---- */
+  if(a.top==='pjs') body=`<path d="M34 126 L86 126 L89 152 L62.5 152 L60 137 L57.5 152 L31 152 Z" fill="${out}" ${edge}/>${torso(out)}${arms(out,12)}
+    <g fill="#fff" opacity=".75">${[[42,104],[52,118],[70,104],[78,118],[44,138],[78,140],[61,128]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2"/>`).join('')}</g>
+    <path d="M60 94 V128" stroke="rgba(0,0,0,.15)" stroke-width="2"/><circle cx="60" cy="104" r="2" fill="#fff"/><circle cx="60" cy="114" r="2" fill="#fff"/>
+    <path d="M73 99 a5 5 0 1 0 5 7 a4 4 0 1 1 -5 -7 Z" fill="#FFD84D"/>`;
+  if(a.cape&&a.capeColor===5) cape=`<g stroke="rgba(0,0,0,.25)" stroke-width="1">${['#E5484D','#FF8A3D','#FFD84D','#58B368','#3C8FD4','#8E4FD0'].map((c,i)=>{const y0=94+i*56/6,y1=94+(i+1)*56/6,dx=y=>(y-94)*18/56;
+    return `<polygon points="${34-dx(y0)},${y0} ${86+dx(y0)},${y0} ${86+dx(y1)},${y1} ${34-dx(y1)},${y1}" fill="${c}"/>`;}).join('')}</g>`;
+  if(a.glasses==='heart') glasses=`<g fill="#FF7A9C" fill-opacity=".55" stroke="#E2306F" stroke-width="2.4" stroke-linejoin="round">${[49,71].map(x=>`<path d="M${x} 68 L${x-9} 59 Q${x-11} 52 ${x-5} 51.5 Q${x-1} 51.5 ${x} 55 Q${x+1} 51.5 ${x+5} 51.5 Q${x+11} 52 ${x+9} 59 Z"/>`).join('')}</g><path d="M58 58 h4" stroke="#E2306F" stroke-width="2.4"/>`;
+  if(a.glasses==='star') glasses=`<g fill="#FFD84D" fill-opacity=".6" stroke="#C98A00" stroke-width="2.2" stroke-linejoin="round"><polygon points="${starPts(49,60,11,5.5)}"/><polygon points="${starPts(71,60,11,5.5)}"/></g><path d="M58 60 h4" stroke="#C98A00" stroke-width="2.2"/>`;
+  if(a.hat==='bunny') hat=`<g stroke="rgba(0,0,0,.25)" stroke-width="2"><ellipse cx="45" cy="10" rx="7.5" ry="19" transform="rotate(-14 45 10)" fill="#fff"/><ellipse cx="75" cy="10" rx="7.5" ry="19" transform="rotate(14 75 10)" fill="#fff"/></g>
+    <ellipse cx="45.3" cy="11" rx="3.6" ry="13" transform="rotate(-14 45.3 11)" fill="#FFB0BE"/><ellipse cx="74.7" cy="11" rx="3.6" ry="13" transform="rotate(14 74.7 11)" fill="#FFB0BE"/>
+    <path d="M30 47 Q60 21 90 47" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 47 Q60 21 90 47" stroke="rgba(0,0,0,.18)" stroke-width="1.5" fill="none"/>`;
+  if(a.hat==='cat') hat=`<path d="M30 47 Q60 21 90 47" stroke="${hc}" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="${hc}" stroke="rgba(0,0,0,.3)" stroke-width="2" stroke-linejoin="round"><path d="M33 40 L35 12 L54 29 Z"/><path d="M87 40 L85 12 L66 29 Z"/></g><path d="M37 34 L38.5 19 L48 28 Z M83 34 L81.5 19 L72 28 Z" fill="#FFB0BE"/>`;
+  if(a.hat==='horn') hat=`<path d="M30 47 Q60 21 90 47" stroke="#C9A7F0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M52 32 L60 -2 L68 32 Z" fill="#FFD84D" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M54.5 24 L66 21 M56 16 L64.5 13.5 M57.6 8 L62.8 6.4" stroke="#C98A00" stroke-width="1.8" stroke-linecap="round"/>${[[44,33,'#FF8AB4'],[76,33,'#8EC8FF']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(r=>`<ellipse rx="3" ry="4.6" transform="rotate(${r}) translate(0 -4)" fill="${c}"/>`).join('')}<circle r="2.6" fill="#FFD84D"/></g>`).join('')}`;
+  if(a.hat==='gold') hat=`<path d="M33 36 L28 6 L44 20 L52 2 L60 16 L68 2 L76 20 L92 6 L87 36 Z" fill="#FFD84D" stroke="#B57F00" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 31 H86" stroke="#B57F00" stroke-width="2"/>
+    <circle cx="28" cy="6" r="3.2" fill="#fff" stroke="#B57F00" stroke-width="1.5"/><circle cx="52" cy="2" r="3.2" fill="#fff" stroke="#B57F00" stroke-width="1.5"/><circle cx="68" cy="2" r="3.2" fill="#fff" stroke="#B57F00" stroke-width="1.5"/><circle cx="92" cy="6" r="3.2" fill="#fff" stroke="#B57F00" stroke-width="1.5"/>
+    <path d="M60 18 l5 6 l-5 6 l-5 -6 Z" fill="#3CC7C4" stroke="#1E8A88" stroke-width="1.5"/><circle cx="44" cy="26" r="3" fill="#E5484D"/><circle cx="76" cy="26" r="3" fill="#E5484D"/>`;
+  if(a.held==='balloon') held=`<path d="M93 134 Q104 116 99 102 Q96 94 104 88" stroke="#6D7886" stroke-width="1.6" fill="none"/><ellipse cx="106" cy="74" rx="11.5" ry="14" fill="#FF5D8F" stroke="#C2366A" stroke-width="2"/><path d="M103 87 L109 87 L106 91 Z" fill="#C2366A"/><ellipse cx="101.5" cy="68" rx="3" ry="5" transform="rotate(25 101.5 68)" fill="#fff" opacity=".55"/>`;
+  if(a.held==='teddy') held=`<g transform="translate(94 116)"><circle cx="5" cy="4" r="4" fill="#A9733F" stroke="#6E4A22" stroke-width="1.4"/><circle cx="19" cy="4" r="4" fill="#A9733F" stroke="#6E4A22" stroke-width="1.4"/><ellipse cx="12" cy="25" rx="10" ry="11" fill="#A9733F" stroke="#6E4A22" stroke-width="1.6"/><ellipse cx="12" cy="27" rx="5.5" ry="6.5" fill="#E8C49A"/>
+    <circle cx="12" cy="11" r="9" fill="#A9733F" stroke="#6E4A22" stroke-width="1.6"/><ellipse cx="12" cy="14" rx="4.2" ry="3.2" fill="#E8C49A"/><circle cx="8.5" cy="9.5" r="1.4" fill="#2A1B14"/><circle cx="15.5" cy="9.5" r="1.4" fill="#2A1B14"/><ellipse cx="12" cy="12.6" rx="1.6" ry="1.1" fill="#2A1B14"/>
+    <path d="M7 19 L12 21.5 L17 19 L17 23 L12 21.5 L7 23 Z" fill="#E5484D"/></g>`;
+  if(a.held==='book') held=`<g transform="translate(90 118)"><path d="M2 4 Q12 0 15 5 Q18 0 28 4 L28 24 Q18 20 15 25 Q12 20 2 24 Z" fill="#fff" stroke="#5B3FA8" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 5 V25" stroke="#5B3FA8" stroke-width="1.6"/>
+    <path d="M5 9 H12 M5 13 H12 M18 9 H25 M18 13 H24" stroke="#B9A8E8" stroke-width="1.4"/><polygon points="${starPts(21,-8,5,2.2)}" fill="#FFD84D"/><polygon points="${starPts(10,-5,3,1.3)}" fill="#FFD84D"/><circle cx="15" cy="-12" r="1.4" fill="#FFD84D"/></g>`;
+  if(a.held==='lantern') held=`<circle cx="105" cy="138" r="15" fill="#FFE38A" opacity=".45"/><path d="M93 134 Q100 120 105 124" stroke="#6D7886" stroke-width="2" fill="none"/><path d="M99 128 H111 L113 131 H97 Z" fill="#3A3A44"/><rect x="99" y="131" width="12" height="16" rx="2.5" fill="#FFD84D" stroke="#3A3A44" stroke-width="2"/>
+    <path d="M105 133 V145" stroke="#3A3A44" stroke-width="1.4"/><ellipse cx="105" cy="140" rx="2.4" ry="3.4" fill="#FF8A3D"/><path d="M98 147 H112 L110 150 H100 Z" fill="#3A3A44"/>`;
+  let wings='', tail='', hoodB='', hoodF='';
+  if(a.back==='butterfly') wings=`<g stroke="#2A2F3A" stroke-width="2"><ellipse cx="24" cy="84" rx="26" ry="18" transform="rotate(-30 24 84)" fill="#FF8A3D"/><ellipse cx="96" cy="84" rx="26" ry="18" transform="rotate(30 96 84)" fill="#FF8A3D"/>
+    <ellipse cx="26" cy="118" rx="17" ry="13" transform="rotate(20 26 118)" fill="#FFB938"/><ellipse cx="94" cy="118" rx="17" ry="13" transform="rotate(-20 94 118)" fill="#FFB938"/></g>
+    <g fill="#fff">${[[10,76,4],[18,90,3],[110,76,4],[102,90,3],[18,120,3],[102,120,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g fill="#2A2F3A" opacity=".75"><circle cx="28" cy="80" r="3.4"/><circle cx="92" cy="80" r="3.4"/></g>`;
+  if(a.back==='fairy') wings=`<g fill="#BFE8FF" fill-opacity=".8" stroke="#7CC3EA" stroke-width="2"><path d="M54 100 Q14 44 2 70 Q-2 96 54 104 Z"/><path d="M66 100 Q106 44 118 70 Q122 96 66 104 Z"/><path d="M54 106 Q14 110 12 134 Q24 146 56 110 Z"/><path d="M66 106 Q106 110 108 134 Q96 146 64 110 Z"/></g>
+    <g fill="#fff"><polygon points="${starPts(12,72,4,1.6)}"/><polygon points="${starPts(108,72,4,1.6)}"/><polygon points="${starPts(20,130,3,1.2)}"/><polygon points="${starPts(100,130,3,1.2)}"/></g>`;
+  if(a.back==='dragon') wings=`<g fill="#2B9E9B" stroke="#1E6E6C" stroke-width="2" stroke-linejoin="round"><path d="M48 100 L18 62 L14 76 L4 74 L8 90 L2 96 L14 104 L12 114 Z"/><path d="M72 100 L102 62 L106 76 L116 74 L112 90 L118 96 L106 104 L108 114 Z"/></g>
+    <path d="M44 100 L16 76 M46 104 L8 92 M48 106 L14 108 M76 100 L104 76 M74 104 L112 92 M72 106 L106 108" stroke="#1E6E6C" stroke-width="1.6" opacity=".7"/>`;
+  if(a.costume!=='none'){
+    const C={dino:['#58B368','#C9EBA6','#FFB938'],unicorn:['#FBF7FF','#FFD6EC','#FFC23D'],dragon:['#D2344F','#FFD27A','#FFD27A'],lion:['#F0A21C','#FFE2A8','#B5651D']}[a.costume];
+    const [m,bl,x]=C, ce='stroke="rgba(0,0,0,.22)" stroke-width="2"';
+    const arc=(r,deg)=>[60+r*Math.cos(deg*Math.PI/180),56+r*Math.sin(deg*Math.PI/180)];
+    body=`<path d="M34 126 L86 126 L89 152 L62.5 152 L60 137 L57.5 152 L31 152 Z" fill="${m}" ${ce}/>${torso(m)}${arms(m,12)}<ellipse cx="60" cy="118" rx="14" ry="17" fill="${bl}"/>`;
+    if(a.costume==='dino'||a.costume==='dragon') body+=`<path d="M48 110 H72 M47 118 H73 M48 126 H72" stroke="${m}" stroke-width="1.6" opacity=".5"/>`;
+    if(a.costume==='unicorn') body+=`<path d="M60 124 L54 117 Q52 111 57 111 Q59 111 60 114 Q61 111 63 111 Q68 111 66 117 Z" fill="#FF8AB4"/>`;
+    hoodB=`<circle cx="60" cy="56" r="38" fill="${m}" ${ce}/>`;
+    hoodF=`<path d="M25 64 Q22 20 60 19 Q98 20 95 64 Q91 36 60 34 Q29 36 25 64 Z" fill="${m}" ${ce}/>`;
+    if(a.costume==='dino'){
+      hoodB=[-160,-135,-110,-90,-70,-45,-20].map(d=>{const [px,py]=arc(36,d),[tx,ty]=arc(50,d),[l1,l2]=arc(36,d-11),[r1,r2]=arc(36,d+11);return `<path d="M${l1} ${l2} L${tx} ${ty} L${r1} ${r2} Z" fill="${x}" stroke="#C98A00" stroke-width="1.6" stroke-linejoin="round"/>`;}).join('')+hoodB;
+      hoodF+=`<g fill="#fff" stroke="rgba(0,0,0,.18)" stroke-width="1">${[[33,48],[41,40],[51,36],[60,35],[69,36],[79,40],[87,48]].map(([px,py])=>`<path d="M${px-4} ${py-1} L${px} ${py+6} L${px+4} ${py-1} Z"/>`).join('')}</g>
+        <circle cx="46" cy="26" r="5" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle cx="74" cy="26" r="5" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle cx="47" cy="27" r="2.4" fill="${ink}"/><circle cx="75" cy="27" r="2.4" fill="${ink}"/>`;
+      tail=`<path d="M80 136 Q104 142 118 116 Q112 148 84 151 Z" fill="${m}" ${ce}/><path d="M96 140 l4 -6 l2 6 M106 134 l5 -5 l1 6" fill="${x}" stroke="#C98A00" stroke-width="1.2"/>`;}
+    if(a.costume==='dragon'){
+      hoodB=[-150,-120,-90,-60,-30].map(d=>{const [tx,ty]=arc(46,d),[l1,l2]=arc(36,d-9),[r1,r2]=arc(36,d+9);return `<path d="M${l1} ${l2} L${tx} ${ty} L${r1} ${r2} Z" fill="${x}" stroke="#B57F00" stroke-width="1.4" stroke-linejoin="round"/>`;}).join('')+hoodB;
+      hoodF+=`<path d="M38 24 Q30 8 38 0 Q38 12 46 20 Z M82 24 Q90 8 82 0 Q82 12 74 20 Z" fill="#FFF3D6" stroke="#B57F00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="48" cy="27" r="3" fill="#FFD27A"/><circle cx="72" cy="27" r="3" fill="#FFD27A"/>`;
+      tail=`<path d="M80 136 Q104 146 112 122 Q114 140 86 151 Z" fill="${m}" ${ce}/><path d="M106 124 L118 112 L116 128 Z" fill="${x}" stroke="#B57F00" stroke-width="1.4" stroke-linejoin="round"/>`;}
+    if(a.costume==='unicorn'){
+      const mane=['#FF7A8A','#FFB938','#FFE066','#58B368','#3C8FD4','#8E4FD0'];
+      hoodB=mane.map((c,i)=>{const [px,py]=arc(38,-60+i*22);return `<circle cx="${px}" cy="${py}" r="8.5" fill="${c}"/>`;}).join('')+hoodB;
+      hoodF+=`<g stroke="rgba(0,0,0,.22)" stroke-width="2" stroke-linejoin="round"><path d="M32 30 L30 10 L46 22 Z" fill="${m}"/><path d="M88 30 L90 10 L74 22 Z" fill="${m}"/></g><path d="M34 26 L33 15 L42 22 Z M86 26 L87 15 L78 22 Z" fill="#FFB0CF"/>
+        <path d="M53 24 L60 -2 L67 24 Z" fill="#FFD84D" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/><path d="M55 17 L65 14.5 M56.6 9.5 L63.4 7.8" stroke="#C98A00" stroke-width="1.6" stroke-linecap="round"/>
+        ${mane.slice(0,3).map((c,i)=>`<circle cx="${70+i*5}" cy="${23+i*3}" r="4.2" fill="${c}"/>`).join('')}`;
+      tail=mane.map((c,i)=>`<path d="M82 ${136+i*1.6} Q100 ${128+i*3} ${112-i} ${112+i*5}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('');}
+    if(a.costume==='lion'){
+      hoodB=Array.from({length:14},(_,i)=>{const [px,py]=arc(40,-180+i*(360/14)+10);return `<circle cx="${px}" cy="${py}" r="10" fill="${x}"/>`;}).join('')+hoodB;
+      hoodF+=`<circle cx="36" cy="24" r="8" fill="${m}" ${ce}/><circle cx="84" cy="24" r="8" fill="${m}" ${ce}/><circle cx="36" cy="24" r="4" fill="${bl}"/><circle cx="84" cy="24" r="4" fill="${bl}"/>`;
+      tail=`<path d="M82 140 Q106 150 108 120" stroke="${m}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="108" cy="114" rx="6" ry="8" fill="${x}"/>`;}
+    back='';mid='';front='';hat='';
+  }
+  const pet=a.pet!=='none'&&!opts.noPet?`<g transform="translate(${['shield','buddy'].includes(a.held)?77:-1} 108) scale(.92)">${petInner(a.pet)}</g>`:'';
   const vb=opts.head?'14 0 92 100':opts.body?'10 36 100 120':'0 -4 120 156';
   return `<svg viewBox="${vb}" role="img" aria-label="${esc(opts.label||'Avatar')}">
-    ${cape}${back}
+    ${wings}${cape}${tail}${back}${hoodB}
     <rect x="52" y="82" width="16" height="12" fill="${skin}"/>
     ${body}
     <circle cx="27" cy="136" r="6.5" fill="${skin}"/><circle cx="93" cy="136" r="6.5" fill="${skin}"/>
     ${mid}
-    <circle cx="30" cy="62" r="6.5" fill="${skin}"/><circle cx="90" cy="62" r="6.5" fill="${skin}"/>
+    ${a.costume!=='none'?'':`<circle cx="30" cy="62" r="6.5" fill="${skin}"/><circle cx="90" cy="62" r="6.5" fill="${skin}"/>`}
     <circle cx="60" cy="58" r="31" fill="${skin}"/>
     ${eyes}${brows}
     <circle cx="41" cy="71" r="5.5" fill="#FF7A8A" opacity=".45"/><circle cx="79" cy="71" r="5.5" fill="#FF7A8A" opacity=".45"/>
     ${freckles}${mouth}
-    ${glasses}${front}${hat}${held}
+    ${glasses}${front}${hat}${hoodF}${held}${pet}
   </svg>`;
+}
+/* Pets: drawn in a 48 x 48 box, sitting on the ground at y=46. */
+function petInner(id){
+  const k='#2A1B14', E='stroke="rgba(0,0,0,.28)" stroke-width="1.6"';
+  const eyes=(y,x1,x2,r)=>`<circle cx="${x1}" cy="${y}" r="${r||2.2}" fill="${k}"/><circle cx="${x2}" cy="${y}" r="${r||2.2}" fill="${k}"/><circle cx="${x1+.7}" cy="${y-.8}" r=".7" fill="#fff"/><circle cx="${x2+.7}" cy="${y-.8}" r=".7" fill="#fff"/>`;
+  const blush=y=>`<circle cx="15" cy="${y}" r="2.4" fill="#FF7A8A" opacity=".45"/><circle cx="33" cy="${y}" r="2.4" fill="#FF7A8A" opacity=".45"/>`;
+  const shadow='<ellipse cx="24" cy="46.5" rx="17" ry="2.6" fill="rgba(0,0,0,.12)"/>';
+  if(id==='puppy'){const c='#D9A066',d='#8B5A2B';return `${shadow}<path d="M36 40 Q46 34 43 24" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="24" cy="36" rx="13" ry="10.5" fill="${c}" ${E}/><ellipse cx="24" cy="39" rx="7" ry="6" fill="#F3D3A6"/>
+    <ellipse cx="17" cy="45" rx="5" ry="2.8" fill="${c}" ${E}/><ellipse cx="31" cy="45" rx="5" ry="2.8" fill="${c}" ${E}/>
+    <circle cx="24" cy="19" r="11.5" fill="${c}" ${E}/><ellipse cx="11.5" cy="20" rx="4.5" ry="8.5" transform="rotate(18 11.5 20)" fill="${d}"/><ellipse cx="36.5" cy="20" rx="4.5" ry="8.5" transform="rotate(-18 36.5 20)" fill="${d}"/>
+    <ellipse cx="24" cy="24" rx="6" ry="4.6" fill="#F3D3A6"/>${eyes(17,19.5,28.5)}<ellipse cx="24" cy="21.6" rx="2.4" ry="1.8" fill="${k}"/><path d="M24 23.5 V25.5 M21.5 25.5 Q24 27.5 26.5 25.5" stroke="${k}" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M23 27 Q24 31 25.5 27 Z" fill="#FF7A8A"/>${blush(23)}`;}
+  if(id==='kitten'){const c='#F0A060',d='#C9733A';return `${shadow}<path d="M36 42 Q47 40 44 28 Q43 22 39 24" stroke="${c}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="24" cy="36" rx="12" ry="10.5" fill="${c}" ${E}/><path d="M18 30 q2 3 0 6 M30 30 q-2 3 0 6" stroke="${d}" stroke-width="2" fill="none"/><ellipse cx="24" cy="40" rx="6" ry="5" fill="#FBE3C8"/>
+    <ellipse cx="18" cy="45" rx="4.5" ry="2.6" fill="${c}" ${E}/><ellipse cx="30" cy="45" rx="4.5" ry="2.6" fill="${c}" ${E}/>
+    <path d="M13 17 L14 3 L23 10 Z M35 17 L34 3 L25 10 Z" fill="${c}" ${E} stroke-linejoin="round"/><path d="M15.5 13 L16 6.5 L20 10 Z M32.5 13 L32 6.5 L28 10 Z" fill="#FFB0BE"/>
+    <circle cx="24" cy="19" r="11" fill="${c}" ${E}/><path d="M24 8.5 V13 M20 9 L21 12.5 M28 9 L27 12.5" stroke="${d}" stroke-width="1.6" stroke-linecap="round"/>
+    ${eyes(18.5,19.5,28.5)}<path d="M22.6 22.5 L25.4 22.5 L24 24 Z" fill="#E8627A"/><path d="M21 25.5 Q22.5 27 24 25.2 Q25.5 27 27 25.5" stroke="${k}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M16 23 H8 M16 25 L9 27.5 M32 23 H40 M32 25 L39 27.5" stroke="${k}" stroke-width=".9" opacity=".6"/>${blush(23)}`;}
+  if(id==='bunny'){const c='#FFFFFF';return `${shadow}<circle cx="37" cy="41" r="4.5" fill="${c}" ${E}/>
+    <ellipse cx="24" cy="36" rx="12" ry="10.5" fill="${c}" ${E}/><ellipse cx="18" cy="45" rx="5" ry="2.6" fill="${c}" ${E}/><ellipse cx="30" cy="45" rx="5" ry="2.6" fill="${c}" ${E}/>
+    <ellipse cx="18.5" cy="6.5" rx="4" ry="9.5" transform="rotate(-10 18.5 6.5)" fill="${c}" ${E}/><ellipse cx="29.5" cy="6.5" rx="4" ry="9.5" transform="rotate(10 29.5 6.5)" fill="${c}" ${E}/>
+    <ellipse cx="18.6" cy="7" rx="1.9" ry="6.5" transform="rotate(-10 18.6 7)" fill="#FFB0BE"/><ellipse cx="29.4" cy="7" rx="1.9" ry="6.5" transform="rotate(10 29.4 7)" fill="#FFB0BE"/>
+    <circle cx="24" cy="21" r="10.5" fill="${c}" ${E}/>${eyes(19.5,19.5,28.5)}<path d="M22.4 23.5 L25.6 23.5 L24 25.4 Z" fill="#FF8AA0"/><path d="M24 25.4 V27 M21.5 27.5 Q24 29 26.5 27.5" stroke="${k}" stroke-width="1.1" fill="none" stroke-linecap="round"/>${blush(25)}`;}
+  if(id==='owl'){const c='#8B6A4E',l='#E9D3B4';return `${shadow}<path d="M10 40 Q8 14 24 12 Q40 14 38 40 Q36 47 24 47 Q12 47 10 40 Z" fill="${c}" ${E}/>
+    <path d="M12 12 L15 4 L20 12 Z M36 12 L33 4 L28 12 Z" fill="${c}" ${E} stroke-linejoin="round"/>
+    <ellipse cx="24" cy="36" rx="8.5" ry="9" fill="${l}"/><path d="M19 32 q2 2 4 0 q2 2 4 0 M19 37 q2 2 4 0 q2 2 4 0 M21 42 q2 2 4 0" stroke="${c}" stroke-width="1.1" fill="none" opacity=".7"/>
+    <path d="M10 30 Q6 38 12 44" stroke="#6E513A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 30 Q42 38 36 44" stroke="#6E513A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="17.5" cy="21" r="6.8" fill="#fff" ${E}/><circle cx="30.5" cy="21" r="6.8" fill="#fff" ${E}/><circle cx="18" cy="21.5" r="3.6" fill="${k}"/><circle cx="30" cy="21.5" r="3.6" fill="${k}"/><circle cx="19" cy="20.3" r="1.1" fill="#fff"/><circle cx="31" cy="20.3" r="1.1" fill="#fff"/>
+    <path d="M22 26 L26 26 L24 30 Z" fill="#FFB938" stroke="#C98A00" stroke-width="1" stroke-linejoin="round"/><path d="M19 46 v-2 M22 46 v-2 M26 46 v-2 M29 46 v-2" stroke="#FFB938" stroke-width="2" stroke-linecap="round"/>`;}
+  if(id==='panda'){const c='#FFFFFF',d='#2A2F3A';return `${shadow}<ellipse cx="24" cy="36" rx="13" ry="10.5" fill="${c}" ${E}/><path d="M11.5 33 Q16 28 22 30 Q14 36 13 40 Z M36.5 33 Q32 28 26 30 Q34 36 35 40 Z" fill="${d}"/>
+    <ellipse cx="17" cy="44.5" rx="5.5" ry="3" fill="${d}"/><ellipse cx="31" cy="44.5" rx="5.5" ry="3" fill="${d}"/>
+    <circle cx="13.5" cy="10" r="4.8" fill="${d}"/><circle cx="34.5" cy="10" r="4.8" fill="${d}"/><circle cx="24" cy="20" r="11.5" fill="${c}" ${E}/>
+    <ellipse cx="19" cy="19" rx="3.6" ry="4.6" transform="rotate(25 19 19)" fill="${d}"/><ellipse cx="29" cy="19" rx="3.6" ry="4.6" transform="rotate(-25 29 19)" fill="${d}"/>
+    <circle cx="19.4" cy="18.6" r="1.4" fill="#fff"/><circle cx="28.6" cy="18.6" r="1.4" fill="#fff"/><ellipse cx="24" cy="24" rx="2.2" ry="1.6" fill="${d}"/><path d="M24 25.5 V26.6 M22 27 Q24 28.6 26 27" stroke="${d}" stroke-width="1.1" fill="none" stroke-linecap="round"/>${blush(24)}`;}
+  if(id==='dino'||id==='dragon'){const dr=id==='dragon', c=dr?'#2BB3B1':'#58B368', b=dr?'#FFE08A':'#C9EBA6', s=dr?'#FF8A3D':'#FFB938';
+    return `${shadow}<path d="M34 40 Q46 42 46 30 Q44 38 33 34 Z" fill="${c}" ${E}/>${dr?`<path d="M6 30 Q-1 22 3 14 Q6 22 12 22 Z M42 30 Q49 22 45 14 Q42 22 36 22 Z" fill="#1E8A88" ${E} stroke-linejoin="round"/>`:''}
+    <ellipse cx="24" cy="36" rx="12.5" ry="10.5" fill="${c}" ${E}/><ellipse cx="24" cy="38" rx="7" ry="7" fill="${b}"/><path d="M19 35 H29 M18.5 39 H29.5 M20 43 H28" stroke="${c}" stroke-width="1" opacity=".5"/>
+    <ellipse cx="17" cy="45" rx="5" ry="2.8" fill="${c}" ${E}/><ellipse cx="31" cy="45" rx="5" ry="2.8" fill="${c}" ${E}/><path d="M13 32 q-4 2 -3 5 M35 32 q4 2 3 5" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    ${dr?`<path d="M15 11 Q12 3 16 1 Q16 6 19 9 Z M33 11 Q36 3 32 1 Q32 6 29 9 Z" fill="${b}" stroke="#C9A43A" stroke-width="1"/>`:`<path d="M17 9 L20 3 L23 8 L26 2 L29 8 L32 4 L32 11 Z" fill="${s}" stroke="#C98A00" stroke-width="1" stroke-linejoin="round"/>`}
+    <ellipse cx="24" cy="19" rx="12" ry="10.5" fill="${c}" ${E}/><ellipse cx="24" cy="24" rx="7.5" ry="4.5" fill="${b}"/>${eyes(17,19,29,2.5)}<circle cx="21.5" cy="23" r=".9" fill="${k}"/><circle cx="26.5" cy="23" r=".9" fill="${k}"/>
+    <path d="M20 26 Q24 29 28 26" stroke="${k}" stroke-width="1.2" fill="none" stroke-linecap="round"/>${dr?'':`<path d="M38 33 l3 -2 l0 3 M41 37 l3 -1 l-1 3" stroke="${s}" stroke-width="1.8" fill="none" stroke-linejoin="round"/>`}`;}
+  if(id==='unicorn'||id==='star'){const st=id==='star', c=st?'#FFD84D':'#FFFFFF', h=st?'#FFFFFF':'#FFC23D';
+    const mane=st?['#FFFFFF','#FFF3B0','#FFFFFF','#FFF3B0']:['#FF7A8A','#FFB938','#58B368','#3C8FD4','#8E4FD0'];
+    return `${shadow}${mane.map((m,i)=>`<path d="M10 ${24+i*1.6} Q${1-i} ${30+i*2} ${4+i} ${40+i}" stroke="${m}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join('')}
+    <rect x="12" y="33" width="4.4" height="13" rx="2" fill="${c}" ${E}/><rect x="31" y="33" width="4.4" height="13" rx="2" fill="${c}" ${E}/>
+    <ellipse cx="23" cy="30" rx="14" ry="8.5" fill="${c}" ${E}/><rect x="16" y="33" width="4.4" height="13" rx="2" fill="${c}" ${E}/><rect x="27" y="33" width="4.4" height="13" rx="2" fill="${c}" ${E}/>
+    <path d="M16 45.4 h4.4 M31 45.4 h4.4 M12 45.4 h4.4 M27 45.4 h4.4" stroke="${st?'#C9A43A':'#B38BD9'}" stroke-width="2.6"/>
+    <path d="M30 28 Q31 16 35 12 L42 18 Q38 24 36 31 Z" fill="${c}" ${E}/><ellipse cx="40" cy="17" rx="7" ry="5.6" transform="rotate(20 40 17)" fill="${c}" ${E}/>
+    <path d="M37 10 L40 0 L42 10.5 Z" fill="${h}" stroke="#C98A00" stroke-width="1" stroke-linejoin="round"/><path d="M38 7 L41.4 6 M38.6 4 L41 3.4" stroke="#C98A00" stroke-width=".9"/>
+    <path d="M35 10 L36 5 L38.5 10 Z" fill="${c}" ${E}/>
+    ${mane.map((m,i)=>`<circle cx="${33.5-i*1.4}" cy="${10.5+i*3.6}" r="2.8" fill="${m}"/>`).join('')}
+    <circle cx="41" cy="16" r="1.9" fill="${k}"/><circle cx="41.6" cy="15.4" r=".6" fill="#fff"/><circle cx="45" cy="20" r=".8" fill="${k}" opacity=".5"/><circle cx="41" cy="20.5" r="1.8" fill="#FF7A8A" opacity=".45"/>
+    ${st?`<polygon points="${starPts(8,10,4,1.7)}" fill="#FFD84D" stroke="#C98A00" stroke-width=".8"/><polygon points="${starPts(46,34,3,1.3)}" fill="#FFD84D" stroke="#C98A00" stroke-width=".8"/><polygon points="${starPts(4,40,2.6,1.1)}" fill="#FFD84D"/>`:''}`;}
+  return '';
+}
+const petSVG=(id,label)=>`<svg viewBox="-2 -3 52 52" role="img" aria-label="${esc(label||'Pet')}">${petInner(id)}</svg>`;
+/* Dress-up items as "kind:id" keys, to show what is new since her last visit */
+const KIND_OF={top:'top',hat:'hat',glasses:'glasses',held:'held',costume:'costume',pet:'pet',back:'back'};
+const ITEM_LISTS=()=>[['top',TOPS],['hat',HATS],['glasses',GLASSES],['held',HELD],['costume',COSTUMES],['pet',PETS],['back',WINGS]];
+function itemKeys(test){const out=[];for(const [k,l] of ITEM_LISTS()) for(const o of l) if(o.id!=='none'&&test(o,k+':'+o.id)) out.push(k+':'+o.id);
+  CAPES.forEach((c,i)=>{if(test({need:CAPE_NEEDS[i],v:i===5?17:0},'cape:'+i)) out.push('cape:'+i);});return out;}
+/* An item opens at its star total (need), or when a story reward gives it (grantItem).
+   An item with quest:'...' and no need opens only through grantItem, so later quests can hand out
+   any costume, pet or trinket by its key, e.g. grantItem(S,'pet:unicorn'). */
+const itemOpenFor=(p,key,o)=>(!o.quest&&(!o.need||starsOf(p)>=o.need))||(p.earned||[]).includes(key);
+const itemOpen=(key,o)=>!!S&&itemOpenFor(S,key,o);
+function grantItem(p,key){p.earned=p.earned||[];if(!p.earned.includes(key)) p.earned.push(key);}
+const itemKeysOpen=p=>itemKeys((o,k)=>itemOpenFor(p,k,o));
+const ITEMS_BEFORE_17=()=>itemKeys(o=>!o.v);
+const newItemCount=p=>{const seen=new Set(p.seen||[]);return itemKeysOpen(p).filter(k=>!seen.has(k)).length;};
+function unlockPatch(u){
+  if(u.kind==='cape') return {cape:true,capeColor:u.id==='rainbow'?5:(S.avatar.capeColor===5?0:S.avatar.capeColor)};
+  const p={[u.kind==='wings'?'back':u.kind]:u.id};
+  if(u.kind==='top'||u.kind==='hat') p.costume='none';
+  if(u.kind==='pet') p.held=['shield','buddy'].includes(S.avatar.held)?'none':S.avatar.held;
+  return p;
 }
 
 
@@ -1760,7 +1921,7 @@ const STORE_KEY='little-kingdom-chess-v2', OLD_KEY='little-kingdom-chess-v1';
 function newPlayerState(){
   return {id:'pl'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),updatedAt:Date.now(),name:'',
     avatar:normAvatar(Object.assign({skin:2,cape:false,capeColor:0},LOOK_BASE,LOOKS[Math.random()<.5?0:1].a)),
-    lessons:{},minutes:0,lastPlayed:null};
+    lessons:{},minutes:0,lastPlayed:null,seen:itemKeys(()=>true),earned:[]};
 }
 function fixPlayer(d){
   const b=newPlayerState();d=d||{};
@@ -1768,9 +1929,9 @@ function fixPlayer(d){
   if(d.avatar&&typeof d.avatar==='object'){av=Object.assign({},d.avatar);
     /* saves from before the bigger dress-up keep their exact old look */
     if(!('top' in av)) Object.assign(av,{top:'tunic',brows:'none',mouth:'smile',freckles:false,pants:0,hatColor:5});}
-  return Object.assign(b,d,{id:d.id||b.id,avatar:normAvatar(av),lessons:Object.assign({},d.lessons||{})});
+  return Object.assign(b,d,{id:d.id||b.id,avatar:normAvatar(av),lessons:Object.assign({},d.lessons||{}),seen:Array.isArray(d.seen)?d.seen.slice():ITEMS_BEFORE_17(),earned:Array.isArray(d.earned)?d.earned.slice():[]});
 }
-const DEFAULT_SETTINGS={sound:true,speech:true,dots:false,warmups:true,perDay:2,replayAfter:false,jumpKeep:false};
+const DEFAULT_SETTINGS={sound:true,speech:true,dots:false,warmups:true,perDay:2,replayAfter:false,jumpKeep:false,unlimited:false};
 let STORE={current:null,players:{},settings:Object.assign({},DEFAULT_SETTINGS)};
 function loadStore(){
   try{
@@ -1814,11 +1975,15 @@ const today=()=>todayOf(S);
 const dayLimitOf=p=>(SET().perDay||2)+(todayOf(p).extra||0);
 const dayLimit=()=>dayLimitOf(S);
 const stopsLeft=()=>Math.max(0,dayLimit()-today().n);
-const asleepOf=p=>todayOf(p).n>=dayLimitOf(p);
+/* Unlimited play (grown-up switch): no daily limit; the kingdom sleeps only after she says goodnight. */
+const freePlay=()=>!!SET().unlimited;
+const asleepOf=p=>freePlay()?!!todayOf(p).slept:todayOf(p).n>=dayLimitOf(p);
 const isAsleep=()=>!!S&&asleepOf(S);
 // Stepping stones for today: done / now / to go, then the moon.
 function todayHTML(big){
   const t=today(), L=dayLimit(), inLesson=view==='lesson'&&G&&!G.asleepRun;
+  if(freePlay()){let f='';const d=Math.min(t.n,6);for(let i=0;i<d;i++) f+='<i class="stone done"></i>';if(inLesson) f+='<i class="stone now"></i>';
+    return `<span class="today free ${big?'lg':''}" aria-label="Free play today: ${t.n} played">${big?'<span class="lbl">Free play</span>':''}${f}<span class="moon">${MOON_SVG}</span></span>`;}
   let h='';
   for(let i=0;i<L;i++){const c=i<t.n?'done':(i===t.n&&inLesson?'now':'');h+=`<i class="stone ${c}"></i>`;}
   return `<span class="today ${big?'lg':''}" aria-label="Today: ${Math.min(t.n,L)} of ${L} adventures done">${big?'<span class="lbl">Today</span>':''}${h}<span class="moon">${MOON_SVG}</span></span>`;
@@ -1961,7 +2126,7 @@ function confetti(){
 
 /* ================= Views ================= */
 const app=document.getElementById('app');
-let view='welcome', G=null, R=null, studioTab='looks', studioNew=false, sessionStart=Date.now(), timeMark=Date.now(), breakShown=false;
+let view='welcome', G=null, R=null, studioTab='looks', studioNew=false, sessionStart=Date.now(), timeMark=Date.now(), breakShown=false, brkMark=Date.now(), studioFresh=null;
 function tickTime(){const now=Date.now();if(S) S.minutes=(S.minutes||0)+Math.min(now-timeMark,20*60000)/60000;timeMark=now;}
 function render(){
   stopSpeech();
@@ -2005,7 +2170,7 @@ function renderWelcome(){
   <p style="text-align:center;color:var(--soft);font-size:13px;margin:22px 0 4px">Created by Vidya Sagar Ronanki &middot; Free to share for non-commercial use (CC BY-NC 4.0)</p>`;
   bindHold();
   app.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>{sfx.tap();S=STORE.players[b.dataset.pid];STORE.current=S.id;writeStore();timeMark=Date.now();go('home');});
-  app.querySelector('[data-act="new"]').onclick=()=>{sfx.tap();S=newPlayerState();STORE.players[S.id]=S;save();studioNew=true;studioTab='looks';studioHist=[];go('avatar');speak(PHR.newPlayer);};
+  app.querySelector('[data-act="new"]').onclick=()=>{sfx.tap();S=newPlayerState();STORE.players[S.id]=S;save();studioNew=true;studioTab='looks';studioHist=[];studioFresh=null;go('avatar');speak(PHR.newPlayer);};
 }
 
 /* ---------- Home ---------- */
@@ -2022,7 +2187,7 @@ function renderHome(){
       <div class="starline">${starSVG(true)}<span>${ts} star${ts===1?'':'s'}</span></div>
       ${asleep?'':`<div>${todayHTML(true)}</div>`}
       ${asleep?'':nx?`<p class="next-lbl">Next: ${landOf(nx.land).name}</p><button class="btn go big" data-act="play">${ICON.play}${esc(nx.title)}</button>`:`<p class="next-lbl">You finished every lesson. You're a champion!</p><button class="btn go big" data-act="map">Play any lesson</button>`}
-      <div class="row">${asleep?'':`<button class="btn" data-act="map">Kingdom map</button><button class="btn" data-act="avatar">Dress up</button>`}<button class="btn calm" data-act="sofar">${ICON.recap}Story so far</button><button class="btn" data-act="recap">${ICON.bulb}Rules recap${learned?` <span class="count">${learned}</span>`:''}</button></div>
+      <div class="row">${asleep?'':`<button class="btn" data-act="map">Kingdom map</button>`}<button class="btn" data-act="avatar">Dress up${newItemCount(S)?` <span class="count new">${newItemCount(S)} new</span>`:''}</button>${!asleep&&freePlay()?`<button class="btn calm" data-act="night"><span class="moon" style="width:22px;height:22px">${MOON_SVG}</span>Goodnight</button>`:''}<button class="btn calm" data-act="sofar">${ICON.recap}Story so far</button><button class="btn" data-act="recap">${ICON.bulb}Rules recap${learned?` <span class="count">${learned}</span>`:''}</button></div>
     </div>
   </section>
   ${asleep?`<section class="night-card"><span class="big-moon">${MOON_SVG}</span><div><h2>The kingdom is asleep</h2><p>${t.preview?esc(t.preview):'New adventures tomorrow!'}</p>
@@ -2032,7 +2197,7 @@ function renderHome(){
   bindHold();
   app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{sfx.tap();const a=b.dataset.act;
     if(a==='job'){speak([[ 'N',NIGHT.jobIntro],['N',today().job]],true);return;}
-    if(a==='play') startLesson(nx.id);else if(a==='recap') startRecap();else if(a==='sofar') startSoFar();else if(a==='avatar'){studioNew=false;studioHist=[];go('avatar');}else go(a);});
+    if(a==='play') startLesson(nx.id);else if(a==='recap') startRecap();else if(a==='sofar') startSoFar();else if(a==='avatar'){studioNew=false;studioHist=[];studioFresh=null;go('avatar');}else if(a==='night') goodnight();else go(a);});
 }
 
 /* ---------- Map ---------- */
@@ -2074,19 +2239,25 @@ let studioHist=[];
 function renderStudio(){
   S.avatar=normAvatar(S.avatar);
   const a=S.avatar, ts=totalStars();
-  const tabs=[['looks','Looks'],['skin','Skin'],['hair','Hair'],['eyes','Face'],['clothes','Clothes'],['hats','Hats'],['extras','Extras']];
+  /* things unlocked since the last visit get a small "New" tag, for this visit only */
+  if(!studioFresh||studioFresh.id!==S.id){const seen=new Set(S.seen||[]);studioFresh={id:S.id,keys:new Set(studioNew?[]:itemKeysOpen(S).filter(k=>!seen.has(k)))};S.seen=itemKeysOpen(S);save();}
+  const isNew=k=>studioFresh.keys.has(k);
+  const tabs=[['looks','Looks'],['skin','Skin'],['hair','Hair'],['eyes','Face'],['clothes','Clothes'],['costumes','Costumes'],['hats','Hats'],['extras','Extras'],['pets','Pets']];
+  const tabKinds={eyes:['glasses'],clothes:['top','cape'],costumes:['costume'],hats:['hat'],extras:['held','back'],pets:['pet']};
   if(!tabs.some(t=>t[0]===studioTab)) studioTab='looks';
   const lockTag=need=>`<span class="lk">${ICON.lock}${need}</span>`;
+  const newTag=k=>isNew(k)?'<span class="nw">New</span>':'';
   const sw=(key,list,cur,label)=>`<div class="opts">${list.map((c,i)=>`<button class="opt sw" data-k="${key}" data-v="${i}" aria-pressed="${cur===i}" aria-label="${label||'Color'} ${i+1}"><span style="background:${c}"></span></button>`).join('')}</div>`;
   /* one grid of picture-buttons; patch() says what each preview should show */
-  const grid=(key,list,cur,patch,view)=>`<div class="opts">${list.map(o=>{const lk=!unlocked(o.need);
+  const grid=(key,list,cur,patch,view,pic)=>`<div class="opts">${list.map(o=>{const ky=KIND_OF[key]+':'+o.id, lk=KIND_OF[key]?!itemOpen(ky,o):!unlocked(o.need);
     const p=Object.assign({},a,patch?patch(o.id):{},{[key]:key==='freckles'?o.id==='true':o.id});
-    return `<button class="opt ${lk?'lock':''}" data-k="${key}" data-v="${o.id}" data-need="${o.need||0}" aria-pressed="${String(cur)===o.id}" aria-label="${o.label}${lk?', needs '+o.need+' stars':''}" title="${o.label}">${avatarSVG(p,{label:o.label,head:view===true,body:view==='body'})}${lk?lockTag(o.need):''}</button>`;}).join('')}</div>`;
+    return `<button class="opt ${lk?'lock':''}" data-k="${key}" data-v="${o.id}" data-lock="${lk?1:0}" aria-pressed="${String(cur)===o.id}" aria-label="${o.label}${lk?(o.need&&!o.quest?', needs '+o.need+' stars':', locked'):''}" title="${o.label}">${pic?pic(o):avatarSVG(p,{label:o.label,head:view===true,body:view==='body'})}${lk?lockTag(o.quest?'':o.need):newTag(ky)}</button>`;}).join('')}</div>`;
+  const more=`<p class="opt-label" style="margin-top:10px;text-align:left">Earn stars in lessons to unlock more.</p>`;
   let body='';
   if(studioTab==='looks') body=`<div class="group-h">Pick a look to start, then change anything you like</div>
     <div class="opts looks">${LOOKS.map((l,i)=>`<button class="opt look" data-look="${i}" aria-label="${l.label} look" title="${l.label}">${avatarSVG(Object.assign({},a,LOOK_BASE,l.a,{cape:false}),{label:l.label})}<span class="look-name">${l.label}</span></button>`).join('')}</div>`;
   if(studioTab==='skin') body=`<div class="group-h">Skin</div>${sw('skin',SKINS,a.skin,'Skin color')}`;
-  if(studioTab==='hair') body=`<div class="group-h">Hair style</div>${grid('hairStyle',HAIR_STYLES,a.hairStyle,()=>({hat:'none'}),true)}
+  if(studioTab==='hair') body=`<div class="group-h">Hair style</div>${grid('hairStyle',HAIR_STYLES,a.hairStyle,()=>({hat:'none',costume:'none'}),true)}
     <div class="group-h">Hair color</div>${sw('hairColor',HAIR_COLORS,a.hairColor,'Hair color')}`;
   if(studioTab==='eyes') body=`<div class="group-h">Eyes</div>${grid('eyes',EYES,a.eyes,null,true)}
     <div class="group-h">Eyebrows</div>${grid('brows',BROWS,a.brows,null,true)}
@@ -2094,49 +2265,55 @@ function renderStudio(){
     <div class="group-h">Freckles</div>${grid('freckles',FRECKLES,a.freckles,null,true)}
     <div class="group-h">Glasses</div>${grid('glasses',GLASSES,a.glasses,null,true)}`;
   if(studioTab==='clothes'){
-    const hasPants=TOPS_WITH_PANTS.includes(a.top);
-    body=`<div class="group-h">What to wear</div>${grid('top',TOPS,a.top,()=>({cape:false,held:'none'}),'body')}
+    const hasPants=TOPS_WITH_PANTS.includes(a.top), noC={cape:false,held:'none',costume:'none',back:'none',pet:'none'};
+    body=`${a.costume!=='none'?`<p class="opt-label" style="text-align:left;margin:0 0 8px">Picking clothes takes off the ${COSTUMES.find(c=>c.id===a.costume).label.toLowerCase()}.</p>`:''}
+    <div class="group-h">What to wear</div>${grid('top',TOPS,a.top,()=>noC,'body')}
     <div class="group-h">${a.top==='armor'?'Knight colors':a.top==='overalls'?'Shirt color':'Color'}</div>${sw('outfit',OUTFITS,a.outfit,'Outfit color')}
     ${hasPants?`<div class="group-h">${a.top==='overalls'?'Overalls color':'Pants color'}</div>${sw('pants',PANTS,a.pants,'Pants color')}`:''}
-    <div class="group-h">Hero cape ${ts<CAPE_NEED?`(needs ${CAPE_NEED} stars)`:''}</div><div class="opts">
-      <button class="opt" data-k="cape" data-v="false" aria-pressed="${!a.cape}" aria-label="No cape">${avatarSVG(Object.assign({},a,{cape:false}),{label:'No cape'})}</button>
-      ${CAPES.map((c,i)=>`<button class="opt ${ts<CAPE_NEED?'lock':''}" data-k="cape" data-v="${i}" data-need="${CAPE_NEED}" aria-pressed="${a.cape&&a.capeColor===i}" aria-label="Cape ${i+1}${ts<CAPE_NEED?', needs '+CAPE_NEED+' stars':''}">${avatarSVG(Object.assign({},a,{cape:true,capeColor:i}),{label:'Cape'})}${ts<CAPE_NEED?lockTag(CAPE_NEED):''}</button>`).join('')}</div>`;
+    <div class="group-h">Hero cape</div><div class="opts">
+      <button class="opt" data-k="cape" data-v="false" aria-pressed="${!a.cape}" aria-label="No cape">${avatarSVG(Object.assign({},a,{cape:false,back:'none',pet:'none'}),{label:'No cape'})}</button>
+      ${CAPES.map((c,i)=>{const nd=CAPE_NEEDS[i],lk=!itemOpen('cape:'+i,{need:nd});return `<button class="opt ${lk?'lock':''}" data-k="cape" data-v="${i}" data-lock="${lk?1:0}" aria-pressed="${a.cape&&a.capeColor===i}" aria-label="${i===5?'Rainbow cape':'Cape '+(i+1)}${lk?', needs '+nd+' stars':''}">${avatarSVG(Object.assign({},a,{cape:true,capeColor:i,back:'none',pet:'none'}),{label:'Cape'})}${lk?lockTag(nd):newTag('cape:'+i)}</button>`;}).join('')}</div>${more}`;
   }
-  if(studioTab==='hats') body=`<div class="group-h">Hats</div>${grid('hat',HATS,a.hat,null,true)}
-    ${HATS_WITH_COLOR.includes(a.hat)||a.hat==='bow'?`<div class="group-h">Hat color</div>${sw('hatColor',OUTFITS,a.hatColor,'Hat color')}`:''}
-    <p class="opt-label" style="margin-top:10px;text-align:left">Earn stars in lessons to unlock more.</p>`;
-  if(studioTab==='extras') body=`<div class="group-h">Hold something</div>${grid('held',HELD,a.held,null,'body')}
-    <p class="opt-label" style="margin-top:10px;text-align:left">Earn stars in lessons to unlock more.</p>`;
+  if(studioTab==='costumes') body=`<div class="group-h">Dress up as an animal</div>${grid('costume',COSTUMES,a.costume,()=>({held:'none',pet:'none',back:'none',cape:false}))}
+    <p class="opt-label" style="margin-top:10px;text-align:left">A costume goes over the clothes. Pick it again from here, or pick clothes, to take it off.</p>${more}`;
+  if(studioTab==='hats') body=`${a.costume!=='none'?`<p class="opt-label" style="text-align:left;margin:0 0 8px">Picking a hat takes off the costume.</p>`:''}<div class="group-h">Hats</div>${grid('hat',HATS,a.hat,()=>({costume:'none'}),true)}
+    ${(HATS_WITH_COLOR.includes(a.hat)||a.hat==='bow')&&a.costume==='none'?`<div class="group-h">Hat color</div>${sw('hatColor',OUTFITS,a.hatColor,'Hat color')}`:''}${more}`;
+  if(studioTab==='extras') body=`<div class="group-h">Hold something</div>${grid('held',HELD,a.held,()=>({pet:'none'}),'body')}
+    <div class="group-h">Wings</div>${grid('back',WINGS,a.back,()=>({held:'none',pet:'none',cape:false}))}${more}`;
+  if(studioTab==='pets') body=`<div class="group-h">A friend to walk with you</div>${grid('pet',PETS,a.pet,null,null,o=>o.id==='none'?avatarSVG(Object.assign({},a,{pet:'none'}),{label:o.label}):petSVG(o.id,o.label))}
+    <p class="opt-label" style="margin-top:10px;text-align:left">Your pet sits next to you everywhere in the kingdom.</p>${more}`;
+  const tabDot=k=>(tabKinds[k]||[]).some(kind=>[...studioFresh.keys].some(x=>x.startsWith(kind+':')))?'<i class="tdot" aria-hidden="true"></i>':'';
   app.innerHTML=`<header class="topbar">${studioNew?'<span></span>':backBtn('home','Done')}<h1 style="font-size:24px">${studioNew?'Make your character':'Dress up'}</h1><div class="starline" style="font-size:18px">${starSVG(true)}${ts}</div></header>
   <div class="studio">
     <div class="studio-preview"><div class="sp-av">${avatarSVG(a,{label:'Your character'})}</div>
       <div class="sp-side"><div class="namebox"><label for="nameInput">My name</label><input id="nameInput" maxlength="14" autocomplete="off" value="${esc(S.name)}" placeholder="Type a name"></div>
       <div class="studio-actions"><button class="sbtn" data-sa="surprise" aria-label="Surprise me">${ICON.dice}<span>Surprise!</span></button><button class="sbtn" data-sa="undo" aria-label="Undo" ${studioHist.length?'':'disabled'}>${ICON.undo}<span>Undo</span></button></div></div></div>
-    <div><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${studioTab===k}">${l}</button>`).join('')}</div>${body}
+    <div><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${studioTab===k}">${l}${tabDot(k)}</button>`).join('')}</div>${body}
       <div style="margin-top:22px"><button class="btn go big" data-act="home">${studioNew?ICON.play+"Let's start!":'All done!'}</button></div></div>
   </div>`;
   const ni=document.getElementById('nameInput');
   const keepName=()=>{S.name=ni.value.trim();};
   const rerender=()=>{keepName();save();const y=window.scrollY;renderStudio();window.scrollTo(0,y);};
   const remember=()=>{studioHist.push(JSON.stringify(S.avatar));if(studioHist.length>40) studioHist.shift();};
-  app.querySelectorAll('[data-act="home"]').forEach(b=>b.onclick=()=>{sfx.tap();keepName();save();studioNew=false;studioHist=[];go('home');});
+  app.querySelectorAll('[data-act="home"]').forEach(b=>b.onclick=()=>{sfx.tap();keepName();save();studioNew=false;studioHist=[];studioFresh=null;go('home');});
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sfx.tap();studioTab=b.dataset.tab;rerender();});
   app.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{sfx.tap();const l=LOOKS[+b.dataset.look];if(!l) return;
     remember();S.avatar=normAvatar(Object.assign({},S.avatar,LOOK_BASE,l.a));rerender();});
   app.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{
-    if(b.dataset.sa==='surprise'){sfx.tap();remember();S.avatar=randomAvatar(S.avatar,o=>unlocked(o.need));}
+    if(b.dataset.sa==='surprise'){sfx.tap();remember();S.avatar=randomAvatar(S.avatar,o=>!o.quest&&unlocked(o.need));}
     else{if(!studioHist.length) return;sfx.tap();try{S.avatar=normAvatar(JSON.parse(studioHist.pop()));}catch(e){}}
     rerender();});
   app.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{
-    const need=+b.dataset.need||0;
-    if(need&&totalStars()<need){sfx.wrong();speak(PHR.needStars);b.animate&&b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:250});return;}
+    if(b.dataset.lock==='1'){sfx.wrong();speak(PHR.needStars);b.animate&&b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:250});return;}
     sfx.tap();const k=b.dataset.k;let v=b.dataset.v;
     if(['skin','hairColor','outfit','pants','hatColor'].includes(k)) v=+v;
     if(k==='freckles') v=v==='true';
     const before=JSON.stringify(S.avatar);
     const na=Object.assign({},S.avatar);
     if(k==='cape'){if(v==='false') na.cape=false;else{na.cape=true;na.capeColor=+v;}}
+    else if(k==='costume') na.costume=na.costume===v?'none':v;
     else na[k]=v;
+    if(k==='top'||(k==='hat'&&v!=='none')||k==='hairStyle') na.costume='none';
     const normed=normAvatar(na);
     if(JSON.stringify(normed)!==before){remember();S.avatar=normed;}
     rerender();
@@ -2174,9 +2351,11 @@ function renderGrown(){
     <label class="toggle" for="setSpeech">Read stories and tips aloud<input type="checkbox" id="setSpeech" ${SET().speech?'checked':''}></label>
     <label class="toggle" for="setDots">Always show move dots (easier)<input type="checkbox" id="setDots" ${SET().dots?'checked':''}></label>
     <label class="toggle" for="setWarm">Friends drop by with warm-ups from earlier lands<input type="checkbox" id="setWarm" ${SET().warmups?'checked':''}></label>
-    <label class="toggle" for="setPerDay">Adventures (lessons) per day, then goodnight<select id="setPerDay">${[1,2,3,4,6].map(n=>`<option value="${n}" ${SET().perDay===n?'selected':''}>${n}</option>`).join('')}</select></label>
+    <label class="toggle" for="setFree">Unlimited play (no daily limit; she says goodnight when she is ready)<input type="checkbox" id="setFree" ${SET().unlimited?'checked':''}></label>
+    <label class="toggle" for="setPerDay">Adventures (lessons) per day, then goodnight${SET().unlimited?' (when unlimited play is off)':''}<select id="setPerDay">${[1,2,3,4,6].map(n=>`<option value="${n}" ${SET().perDay===n?'selected':''}>${n}</option>`).join('')}</select></label>
     <label class="toggle" for="setReplay">Allow replaying finished lessons after goodnight<input type="checkbox" id="setReplay" ${SET().replayAfter?'checked':''}></label>
-    ${S?`<div class="toggle"><span>Today, ${esc(S.name||'Player')}: ${Math.min(today().n,dayLimit())} of ${dayLimit()} done${isAsleep()?' · asleep':''}</span><button class="btn" id="oneMore">Open one more today</button></div>`:''}</div>
+    ${S&&freePlay()?`<div class="toggle"><span>Today, ${esc(S.name||'Player')}: ${today().n} played · free play${isAsleep()?' · said goodnight':''}</span>${isAsleep()?'<button class="btn" id="wakeUp">Wake the kingdom</button>':''}</div>`:''}
+    ${S&&!freePlay()?`<div class="toggle"><span>Today, ${esc(S.name||'Player')}: ${Math.min(today().n,dayLimit())} of ${dayLimit()} done${isAsleep()?' · asleep':''}</span><button class="btn" id="oneMore">Open one more today</button></div>`:''}</div>
   <div class="panel"><h2>Backup</h2><p style="margin-bottom:6px">Progress is saved in this browser on this device. Clearing browsing data erases it.</p><p style="margin-bottom:12px">Download a backup to keep it safe, or to move all players to another computer or browser.</p>
     <div class="row"><button class="btn" id="backupBtn">Download backup</button><label class="btn" for="restoreFile" style="cursor:pointer">Restore from backup</label>
     <input type="file" id="restoreFile" accept=".json,application/json" class="sr"></div><div id="restoreMsg" style="margin-top:10px"></div></div>
@@ -2190,8 +2369,10 @@ function renderGrown(){
     <li>Recap replays every rule she has learned so far, with a board and the storyteller.</li>
     <li>Warm-ups: at the start of a lesson, one or two friends from earlier lands drop by with a quick, freshly made puzzle and no dots, so she has to remember the move. A clean recall pushes that piece's next visit further out (1, 3, 7, 14, then 30 days). A struggle (a hint, two wrong taps, or a restart) brings the friend back at the very next lesson. Warm-ups never change her stars.</li>
     <li>Daily adventure: each day has a set number of lessons (the stepping stones, with a moon at the end). Before the last one the storyteller says it is the last stop, and the last puzzle is announced too. Then a quiet goodnight scene plays: the guide says goodnight, tomorrow gets a gentle preview (no cliffhangers), and she gets a small job to do away from the screen. After that the kingdom sleeps until tomorrow (it resets at 4 am). "Open one more today" adds one extra lesson if you choose.</li>
+    <li>Unlimited play (a switch in Settings, off by default) removes the daily limit. The stepping stones become "Free play", and a Goodnight button sits on the Home screen and after every lesson, so she can end calmly whenever she is ready; the same goodnight scene plays and the kingdom sleeps until tomorrow ("Wake the kingdom" undoes it). After about 15 minutes the storyteller suggests a brain break.</li>
+    <li>Dress up is open at any time, also while the kingdom is asleep. Changing clothes never changes stars or the day.</li>
     <li>Jump anywhere (on this screen) opens any story scene, puzzle or ending, even locked ones. Jumps are grown-up practice: they don't change her stars, unlocked lessons or today's adventures, skip warm-ups, and end without a goodnight. Leaving a jump brings you back here.</li>
-    <li>Rewards are fixed: stars per lesson and dress-up items at set star totals. No streaks to lose, no surprise prizes.</li></ul></div>
+    <li>Rewards are fixed: stars per lesson and dress-up items at set star totals (costumes, pets, wings, hats and more, from 3 stars up to all 78). No streaks to lose, no surprise prizes.</li></ul></div>
   <div class="panel"><h2>Left out on purpose</h2><p>Castling, en passant and stalemate are not taught yet. Check and checkmate are taught in Mo's Chess School, always as one-move puzzles, building on the King Castle "danger squares" lesson.</p></div>
   <div class="panel"><h2>About and license</h2>
     <p style="margin-bottom:8px"><b>Little Kingdom Chess</b> was created by <b>Vidya Sagar Ronanki</b>. Version ${APP_VERSION}.</p>
@@ -2203,6 +2384,8 @@ function renderGrown(){
   const bind=(id,k)=>document.getElementById(id).onchange=e=>{SET()[k]=e.target.checked;writeStore();};
   bind('setSound','sound');bind('setSpeech','speech');bind('setDots','dots');bind('setWarm','warmups');bind('setReplay','replayAfter');
   bindJump();
+  document.getElementById('setFree').onchange=e=>{SET().unlimited=e.target.checked;if(S){const t=today();if(e.target.checked&&t.n>=dayLimit()&&!t.preview) t.slept=false;}writeStore();renderGrown();};
+  const wk=document.getElementById('wakeUp');if(wk) wk.onclick=()=>{today().slept=false;save();renderGrown();};
   document.getElementById('setPerDay').onchange=e=>{SET().perDay=+e.target.value;writeStore();renderGrown();};
   const om=document.getElementById('oneMore');if(om) om.onclick=()=>{const t=today();t.extra=(t.extra||0)+(t.n>=dayLimit()?(t.n-dayLimit()+1):1);save();renderGrown();};
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -2753,7 +2936,7 @@ function startLesson(id){
   const L=LESSONS.find(l=>l.id===id);if(!L) return;if(PRACTICE) return practiceLesson(L,0);if(!isOpen(id)) return;
   const asleepRun=isAsleep();
   if(asleepRun&&!(SET().replayAfter&&lessonDone(id))) return sleepingNotice();
-  G={L,land:landOf(L.land),guide:LAND_GUIDE[L.land],phase:'intro',r:0,scores:[],attempts:0,easy:false,pieceEls:{},asleepRun,lastStop:!asleepRun&&stopsLeft()===1};
+  G={L,land:landOf(L.land),guide:LAND_GUIDE[L.land],phase:'intro',r:0,scores:[],attempts:0,easy:false,pieceEls:{},asleepRun,lastStop:!asleepRun&&!freePlay()&&stopsLeft()===1};
   view='lesson';stopSpeech();window.scrollTo(0,0);renderSide();
   const sc=STORY[L.id]||{intro:[[LAND_GUIDE[L.land],L.story]]};
   const toPlay=()=>{if(!G) return;G.phase='play';G.guide=LAND_GUIDE[G.L.land];if(G.L.type==='war') startWar();else startRound();};
@@ -2946,11 +3129,12 @@ function modal(html,actions){
 }
 function lessonComplete(stars,why){
   if(G&&G.practice) return practiceComplete(stars,why);
-  const id=G.L.id, prev=S.lessons[id]||{};
+  const id=G.L.id, prev=S.lessons[id]||{};S.lastLesson=id;
   const before=totalStars(), landWasDone=landDone(G.L.land);
   S.lessons[id]={done:true,stars:Math.max(prev.stars||0,stars),plays:(prev.plays||0)+1,lastStars:stars};
   const wasAsleep=isAsleep();if(!wasAsleep) today().n++;
-  const day={bedtime:!wasAsleep&&isAsleep(),asleepRun:wasAsleep,left:stopsLeft()};
+  const day={bedtime:!wasAsleep&&isAsleep(),asleepRun:wasAsleep,left:stopsLeft(),free:freePlay()&&!wasAsleep};
+  if(day.free&&Date.now()-brkMark>=15*60000){day.brk=true;brkMark=Date.now();}
   S.lastPlayed=Date.now();tickTime();save();renderSide();
   const after=totalStars();
   const newItems=UNLOCKABLES.filter(u=>before<u.need&&after>=u.need);
@@ -2969,13 +3153,16 @@ function completeModal(stars,why,landFinished,newItems,land,nx,day){
   let extra='';
   if(landFinished&&land.learn) extra+=`<div class="unlock"><svg viewBox="0 0 100 100" style="background:${land.color};border-radius:50%">${landIcon(land).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>You learned ${esc(land.learn)}!</span></div>`;
   if(landFinished&&isPieceLand(land)) extra+=`<div class="unlock"><svg viewBox="0 0 100 100" style="background:${land.color};border-radius:50%">${pieceSVG(land.piece,'mine').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>You learned the ${NAMES[land.piece]}! A new medal is on your shelf.</span></div>`;
-  for(const u of newItems) extra+=`<div class="unlock">${avatarSVG(Object.assign({},S.avatar,u.kind==='hat'?{hat:u.id}:u.kind==='held'?{held:u.id}:u.kind==='top'?{top:u.id}:{cape:true}),{label:u.label})}<span>New! You unlocked ${u.label}. Go to Dress up to wear it.</span></div>`;
+  for(const u of newItems) extra+=`<div class="unlock">${u.kind==='pet'?petSVG(u.id,u.label):avatarSVG(Object.assign({},S.avatar,unlockPatch(u)),{label:u.label})}<span>New! You unlocked ${u.label}. Go to Dress up to wear it.</span></div>`;
   let btns, dayLine=null;
   if(day.bedtime){
     btns=`<button class="btn go big" data-m="night"><span class="moon" style="width:26px;height:26px">${MOON_SVG}</span>Goodnight</button>`;
     dayLine=NIGHT.lastDone;
   } else if(day.asleepRun){
     btns=`<button class="btn go big" data-m="home">Home</button>`;
+  } else if(day.free){
+    btns=`${nx?`<button class="btn go big" data-m="next">${ICON.play}Next</button>`:''}<button class="btn" data-m="map">Map</button><button class="btn calm" data-m="night"><span class="moon" style="width:22px;height:22px">${MOON_SVG}</span>Goodnight</button>`;
+    dayLine=day.brk?PHR.brk:null;
   } else {
     btns=`${nx?`<button class="btn go big" data-m="next">${ICON.play}Next</button>`:''}<button class="btn" data-m="map">Map</button>`;
     dayLine=NIGHT.left[Math.min(3,day.left)]||null;
@@ -3073,8 +3260,10 @@ function practiceComplete(stars,why){
 
 /* ---------- Goodnight: a quiet, predictable ending to the day ---------- */
 function goodnight(){
-  if(!G) return go('home');
+  if(!G){if(!S) return go('home');const L0=(S.lastLesson&&LESSONS.find(l=>l.id===S.lastLesson))||nextLesson()||LESSONS[LESSONS.length-1];
+    G={L:L0,land:landOf(L0.land),guide:LAND_GUIDE[L0.land],phase:'night',r:0,scores:[],attempts:0,easy:false,pieceEls:{},asleepRun:true,lastStop:false,fromHome:true};view='lesson';renderSide();}
   const guide=LAND_GUIDE[G.L.land], nx=nextLesson(), t=today();
+  t.slept=true;
   t.preview=nx?(NIGHT.preview[nx.id]||NIGHT.preview.done):NIGHT.preview.done;
   t.job=pickJob(G.L.land);save();
   G.phase='night';

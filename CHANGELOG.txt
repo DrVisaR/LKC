@@ -4,7 +4,40 @@ The game you play is always Desktop\Little-Kingdom-Chess.html (the newest versio
 Every older version is kept in this folder, named by its version number.
 The version number also shows at the bottom of the Grown-ups screen.
 
-v1.6  (Dec 19, 2026)  <- current
+v1.7  (Dec 23, 2026)  <- current
+  Unlimited play:
+  - The Grown-ups screen has a new switch, "Unlimited play". It is off by default.
+  - When the switch is on, there is no daily limit. The stepping stones show
+    "Free play".
+  - A Goodnight button is on the Home screen and on each lesson result card.
+    The child can push it at any time. The usual goodnight scene plays. Then
+    the kingdom sleeps until 4 am.
+  - After 15 minutes of free play, the storyteller tells the child to take a
+    brain break.
+  - To cancel a goodnight, push "Wake the kingdom" on the Grown-ups screen.
+  - When the switch is off, the daily limit operates as before.
+  Dress up:
+  - The Dress up button is on the Home screen at all times. It also shows
+    when the kingdom is asleep. Dress up does not change stars or the day.
+  - A "new" mark shows on the Dress up button when new items are available.
+    A "New" tag shows on each new item during the next visit.
+  - Two new tabs: Costumes and Pets. Wings are on the Extras tab.
+  - Costumes: dinosaur suit (9 stars), unicorn suit (15), dragon suit (57),
+    lion suit (72). A costume goes over the clothes.
+  - Pets: puppy and kitten (free), bunny (3), baby dino (27), unicorn (33),
+    owl (48), panda (64), baby dragon (70), star unicorn (78, all stars).
+  - Wings: butterfly (42), fairy (51), dragon (66).
+  - Free new items: pajamas, bunny ears, cat ears, heart glasses, balloon,
+    teddy bear, and two new ready-made looks ("Sleepy" and "Bunny").
+  - Items to unlock: unicorn horn (39), star glasses (54), magic book (60),
+    lantern (62), rainbow cape (68), golden crown (75).
+  - Each item opens at a fixed star total. A future quest can also give an
+    item with grantItem(player, 'kind:id'), for example 'pet:unicorn'.
+  - Earlier looks show the same as before.
+  Voices:
+  - There are no new spoken lines. All 561 recorded voice lines are the same.
+
+v1.6  (Dec 19, 2026)
   - Grown-ups screen: new "Jump anywhere" panel. Open any part of the game,
     even lessons that are still locked: the opening story, any lesson from its
     opening scene (Story), any single puzzle (1, 2, 3...), the Pawn Race and
