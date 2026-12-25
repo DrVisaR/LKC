@@ -22,7 +22,12 @@ The version number also shows at the bottom of the game's Grown-ups screen.
 
 ## License
 
-Created by Vidya Sagar Ronanki. Licensed under
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): free to share
-and adapt for non-commercial use, with credit. See `LICENSE` for details,
-including the font and voice-model licenses.
+Vidya Sagar Ronanki made this game. The current version has the
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) license.
+You can share the game unchanged, with credit, for non-commercial use. Do not
+share changed versions. Refer to `LICENSE` for the full terms and for the font
+and voice-model licenses.
+
+Before December 25, 2026, the game had the CC BY-NC 4.0 license. Copies
+released before that date keep those terms. The files in `older-versions/`
+keep the CC BY-NC 4.0 license.

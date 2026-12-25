@@ -1,25 +1,35 @@
 Little Kingdom Chess
 Copyright (c) 2026 Vidya Sagar Ronanki. Some rights reserved.
 
-This work is licensed under the Creative Commons Attribution-NonCommercial 4.0
-International License (CC BY-NC 4.0).
+This work has the Creative Commons Attribution-NonCommercial-NoDerivatives
+4.0 International License (CC BY-NC-ND 4.0).
 
-You are free to:
+You can:
   - Share: copy and redistribute the material in any medium or format.
-  - Adapt: remix, transform, and build upon the material.
 
-Under the following terms:
-  - Attribution: you must give appropriate credit to "Vidya Sagar Ronanki" as
-    the creator, provide a link to the license, and indicate if changes were
-    made.
-  - NonCommercial: you may not use the material for commercial purposes, such
-    as selling it or charging for access to it.
+You must obey these terms:
+  - Attribution: give credit to "Vidya Sagar Ronanki" as the creator. Give a
+    link to the license. Tell if you made changes.
+  - NonCommercial: do not use the material for commercial purposes. For
+    example, do not sell it and do not make people pay to use it.
+  - NoDerivatives: if you remix, transform, or build upon the material, do
+    not share the changed material.
+  - No additional restrictions: do not add legal terms or technical measures
+    that prevent other persons from doing what the license permits.
 
-Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-Summary: https://creativecommons.org/licenses/by-nc/4.0/
+For commercial use, ask the author for permission.
 
-Third-party parts keep their own licenses:
-  - The embedded fonts (Andika and Grandstander) are under the SIL Open Font
+Full license text: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Earlier releases:
+  Before December 25, 2026, the game had the CC BY-NC 4.0 license
+  (https://creativecommons.org/licenses/by-nc/4.0/). Copies released
+  before that date under CC BY-NC 4.0 keep those terms. The files in the
+  older-versions folder keep the CC BY-NC 4.0 license.
+
+Third-party parts have their own licenses:
+  - The embedded fonts (Andika and Grandstander) have the SIL Open Font
     License 1.1 (https://openfontlicense.org).
-  - The voice lines were made with the Chatterbox voice model, which is under
-    the MIT License.
+  - The voice lines come from the Chatterbox voice model, which has the MIT
+    License.

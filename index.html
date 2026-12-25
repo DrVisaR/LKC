@@ -5,18 +5,19 @@
 
   Copyright (c) 2026 Vidya Sagar Ronanki. Some rights reserved.
 
-  LICENSE: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-  https://creativecommons.org/licenses/by-nc/4.0/
+  LICENSE: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+  https://creativecommons.org/licenses/by-nc-nd/4.0/
 
   You are free to:
     - Share: copy and redistribute this game in any medium or format.
-    - Adapt: remix, transform, and build upon it.
   Under these terms:
     - Attribution: you must credit "Vidya Sagar Ronanki" as the creator, link to
       the license, and say if you made changes.
-    - NonCommercial: you may not use this game, or anything made from it, for
-      commercial purposes (for example: selling it, charging for access, or
-      using it in a paid product or service).
+    - NonCommercial: you may not use this game for commercial purposes (for
+      example: selling it, charging for access, or using it in a paid product
+      or service).
+    - NoDerivatives: if you remix, transform, or build upon this game, you may
+      not share the changed version.
   For any commercial use, ask the author for permission.
 
   Third-party parts included in this file:
@@ -29,8 +30,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Vidya Sagar Ronanki">
-<meta name="copyright" content="(c) 2026 Vidya Sagar Ronanki. Licensed under CC BY-NC 4.0">
-<meta name="license" content="https://creativecommons.org/licenses/by-nc/4.0/">
+<meta name="copyright" content="(c) 2026 Vidya Sagar Ronanki. Licensed under CC BY-NC-ND 4.0">
+<meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Kingdom Chess</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2002,7 +2003,7 @@ function renderWelcome(){
   <div class="players">${cards}
     <button class="pcard newp" data-act="new"><span class="plus">+</span><span class="pname">${ps.length?'New player':'Start'}</span><span class="pmeta">Make a character</span></button>
   </div>
-  <p style="text-align:center;color:var(--soft);font-size:13px;margin:22px 0 4px">Created by Vidya Sagar Ronanki &middot; Free to share for non-commercial use (CC BY-NC 4.0)</p>`;
+  <p style="text-align:center;color:var(--soft);font-size:13px;margin:22px 0 4px">Created by Vidya Sagar Ronanki &middot; Free to share unchanged for non-commercial use (CC BY-NC-ND 4.0)</p>`;
   bindHold();
   app.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>{sfx.tap();S=STORE.players[b.dataset.pid];STORE.current=S.id;writeStore();timeMark=Date.now();go('home');});
   app.querySelector('[data-act="new"]').onclick=()=>{sfx.tap();S=newPlayerState();STORE.players[S.id]=S;save();studioNew=true;studioTab='looks';studioHist=[];go('avatar');speak(PHR.newPlayer);};
@@ -2195,10 +2196,10 @@ function renderGrown(){
   <div class="panel"><h2>Left out on purpose</h2><p>Castling, en passant and stalemate are not taught yet. Check and checkmate are taught in Mo's Chess School, always as one-move puzzles, building on the King Castle "danger squares" lesson.</p></div>
   <div class="panel"><h2>About and license</h2>
     <p style="margin-bottom:8px"><b>Little Kingdom Chess</b> was created by <b>Vidya Sagar Ronanki</b>. Version ${APP_VERSION}.</p>
-    <p style="margin-bottom:8px">&copy; 2026 Vidya Sagar Ronanki. This game is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)</a>.</p>
-    <p style="margin-bottom:8px">You may freely share it with family and friends, and change it, as long as you credit Vidya Sagar Ronanki and do not use it for anything commercial, such as selling it or charging for access. For commercial use, please ask the author.</p>
+    <p style="margin-bottom:8px">&copy; 2026 Vidya Sagar Ronanki. This game is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0)</a>.</p>
+    <p style="margin-bottom:8px">You may freely share it with family and friends, as long as you credit Vidya Sagar Ronanki, do not use it for anything commercial, such as selling it or charging for access, and do not share changed versions of it. For commercial use, please ask the author.</p>
     <p style="font-size:14px;color:var(--soft)">Fonts: Andika and Grandstander (SIL Open Font License 1.1). Voices recorded with Chatterbox text-to-speech (MIT License).</p></div>
-  <p style="text-align:center;color:var(--soft);font-size:14px;margin:6px 0 18px">Little Kingdom Chess v${APP_VERSION} &middot; &copy; 2026 Vidya Sagar Ronanki &middot; CC BY-NC 4.0</p>`;
+  <p style="text-align:center;color:var(--soft);font-size:14px;margin:6px 0 18px">Little Kingdom Chess v${APP_VERSION} &middot; &copy; 2026 Vidya Sagar Ronanki &middot; CC BY-NC-ND 4.0</p>`;
   app.querySelector('[data-act="back"]').onclick=()=>go(S?'home':'welcome');
   const bind=(id,k)=>document.getElementById(id).onchange=e=>{SET()[k]=e.target.checked;writeStore();};
   bind('setSound','sound');bind('setSpeech','speech');bind('setDots','dots');bind('setWarm','warmups');bind('setReplay','replayAfter');

@@ -4,6 +4,16 @@ The game you play is always Desktop\Little-Kingdom-Chess.html (the newest versio
 Every older version is kept in this folder, named by its version number.
 The version number also shows at the bottom of the Grown-ups screen.
 
+License change  (Dec 25, 2026)
+  - The license is now CC BY-NC-ND 4.0
+    (https://creativecommons.org/licenses/by-nc-nd/4.0/).
+    You can share the game unchanged, with credit, for non-commercial use.
+    Do not share changed versions.
+  - The game shows the new license in the note at the top of the file, on
+    the welcome screen and on the Grown-ups screen.
+  - The game did not change. The version number is still 1.6.
+  - Older versions keep the CC BY-NC 4.0 license.
+
 v1.6  (Dec 19, 2026)  <- current
   - Grown-ups screen: new "Jump anywhere" panel. Open any part of the game,
     even lessons that are still locked: the opening story, any lesson from its
